@@ -58,6 +58,46 @@ changes:
 These historical results define coverage. They are not evidence that the new
 loader passes the same tests.
 
+## Current results
+
+The following results were recorded on December 3, 2026. The tested loader
+source is kernel-kit commit `6b245f241c857fb29c8fbd98fed382d31185498c`.
+Both loader RPMs were built with the complete modified SDK, and both images
+were assembled through Twoliter's normal image build.
+
+| Check | x86_64 | AArch64 |
+| --- | --- | --- |
+| Actual package inventory, loader code, trust, signatures, and update archives | Pass | Pass |
+| Local Secure Boot with and without TPM | Pass | Pass |
+| Signed Linux 6.1, 6.12, and 6.18 handoff | Pass | Pass |
+| Wrong firmware key and modified kernel/configuration refusal | Pass | Pass |
+| Complete offline dm-verity tree and one-bit corruption refusal | Pass | Pass |
+| EC2 userspace and effective boot settings | Pass | Fails before kernel handoff |
+| Live PCR replay and Twoliter predictions | Pass | Incomplete |
+| Update, downgrade, rollback, and automatic corruption recovery | Pass | Not qualified |
+
+The four x86 Construct lanes passed 725 checks across 22 observed boots.
+They cover an existing GRUB installation consuming the new payload, a Rust
+installation booting both releases, rollback, automatic ROOT and BOOT fault
+recovery, and a clean updater retry after each fault. Every transition
+preserved Secure Boot, firmware trust, installed ESP bytes, and bootconfig.
+The requested nondefault init log level was effective on all 18 boots after
+configuration. On the first packaged EC2 boot, all 14 captured live PCRs
+matched event-log replay, and all 12 Twoliter predictions matched the TPM.
+The x86 local controls also passed legacy BIOS boot, retry exhaustion, and
+vendor-certificate revocation through firmware dbx.
+
+The tested OS disk SHA256 values are:
+
+- x86_64: `4304943080d7d745e8ee14900d8f4cd9a4466169f42f87d58315718fce630955`
+- AArch64: `14b695b25ccd8bbded7946691027786601a127b9146db7c59c0a6c0d13b06f4f`
+
+The exact AArch64 image starts with Secure Boot enabled on Graviton, then
+stops during CMS SignedData decoding. Diagnostic reads match the successful
+local run through the first certificate's TBSCertificate header. The input
+bytes match, but the cause and production fix remain unproven. Local ARM
+success does not establish cloud boot, settings, TPM, or update compatibility.
+
 ## Reproduce the checks
 
 Build the SDK with both UEFI targets and run its `make test-uefi` check.
