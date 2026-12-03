@@ -40,6 +40,19 @@ SDK_VERSION="v0.61.0"
   --output-dir "${PWD}/my-local-profile"
 ```
 
+To add the Rust loader identity to an existing local profile, use `--add-bootloader-key`.
+This mode signs the new certificate with the existing `db` CA and preserves all existing files.
+Re-running it leaves an existing loader key pair unchanged.
+It rejects a missing or invalid `db` CA and a profile with only one loader key file.
+Running the generator without this option replaces the profile's keys, which breaks trust in previously signed artifacts.
+
+```shell
+./generate-local-sbkeys \
+  --sdk-image "public.ecr.aws/bottlerocket/bottlerocket-sdk:${SDK_VERSION}" \
+  --output-dir "${PWD}/my-local-profile" \
+  --add-bootloader-key
+```
+
 ## Create a profile with AWS-based resources
 
 The `generate-aws-sbkeys` tool can be used to create an AWS-based Secure Boot Keys profile.

@@ -8,12 +8,14 @@ usage() {
    cat >&2 <<EOF
 usage: ${0##*/} [--sdk-image SDK_IMAGE]
                 [--output-dir OUTPUT_DIR]
+                [--add-bootloader-key]
 
 Generate Secure Boot related files. Local-only edition.
 
 Options:
     --sdk-image         Name of the (optional) SDK image to use.
     --output-dir        Path where the files will be written.
+    --add-bootloader-key Add the Rust loader identity to an existing profile.
     --help              shows this usage text
 EOF
 }
@@ -33,6 +35,7 @@ parse_args() {
         --help ) usage; exit 0 ;;
         --sdk-image ) shift; SDK_IMAGE="${1}" ;;
         --output-dir ) shift; OUTPUT_DIR="${1}" ;;
+        --add-bootloader-key ) SBKEYS_MODE="add-bootloader-key" ;;
         *) ;;
     esac
     shift
@@ -42,11 +45,17 @@ parse_args() {
   required_arg "--output-dir" "${OUTPUT_DIR:-}"
 }
 
+SBKEYS_MODE="generate"
 parse_args "${@}"
 
 # Create the output directory with the current user, rather than letting Docker
 # create it as a root-owned directory.
-mkdir -p "${OUTPUT_DIR}"
+if [ "${SBKEYS_MODE}" = "generate" ]; then
+  mkdir -p "${OUTPUT_DIR}"
+elif [ ! -d "${OUTPUT_DIR}" ]; then
+  echo "ERROR: --add-bootloader-key requires an existing profile directory" >&2
+  exit 1
+fi
 
 # To avoid needing separate scripts to parse args and launch the SDK container,
 # the logic to generate the profile is found below the separator. Copy that to
@@ -67,9 +76,10 @@ if [ -n "${SDK_IMAGE:-}" ] ; then
     -v "${OUTPUT_DIR}":"${OUTPUT_DIR}" \
     -v "${SBKEYS_SCRIPT}":"${SBKEYS_SCRIPT}" \
     -e OUTPUT_DIR="${OUTPUT_DIR}" \
+    -e SBKEYS_MODE="${SBKEYS_MODE}" \
     "${SDK_IMAGE}" bash "${SBKEYS_SCRIPT}"
 else
-  export OUTPUT_DIR
+  export OUTPUT_DIR SBKEYS_MODE
   bash "${SBKEYS_SCRIPT}"
 fi
 
@@ -117,6 +127,37 @@ genkey() {
     -addext "extendedKeyUsage=codeSigning,1.3.6.1.4.1.311.10.3.6" \
     -out "${key}.crt"
 }
+
+if [ "${SBKEYS_MODE}" = "add-bootloader-key" ]; then
+  openssl verify -check_ss_sig \
+    -CAfile "${OUTPUT_DIR}/db.crt" "${OUTPUT_DIR}/db.crt"
+  if ! openssl x509 -in "${OUTPUT_DIR}/db.crt" -noout -ext basicConstraints |
+    grep -q "CA:TRUE"; then
+    echo "ERROR: db.crt must be a CA certificate" >&2
+    exit 1
+  fi
+  openssl pkey -in "${OUTPUT_DIR}/db.key" -passin pass: -pubout > db-key.pub
+  openssl x509 -in "${OUTPUT_DIR}/db.crt" -pubkey -noout > db-cert.pub
+  if ! cmp -s db-key.pub db-cert.pub; then
+    echo "ERROR: db.key does not match db.crt" >&2
+    exit 1
+  fi
+
+  if [ -f "${OUTPUT_DIR}/bootloader-sign.key" ] &&
+    [ -f "${OUTPUT_DIR}/bootloader-sign.crt" ]; then
+    exit 0
+  elif [ -e "${OUTPUT_DIR}/bootloader-sign.key" ] ||
+    [ -L "${OUTPUT_DIR}/bootloader-sign.key" ] ||
+    [ -e "${OUTPUT_DIR}/bootloader-sign.crt" ] ||
+    [ -L "${OUTPUT_DIR}/bootloader-sign.crt" ]; then
+    echo "ERROR: the profile must contain both bootloader-sign files or neither" >&2
+    exit 1
+  fi
+
+  genkey "${OUTPUT_DIR}/db" bootloader-sign "Bottlerocket Rust Bootloader Signing Key"
+  cp -t "${OUTPUT_DIR}" bootloader-sign.{key,crt}
+  exit 0
+fi
 
 # Generate local EFI CAs and signing keys.
 genca PK "Bottlerocket Secure Boot Platform CA"
