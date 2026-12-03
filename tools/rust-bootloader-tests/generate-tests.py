@@ -12,10 +12,12 @@ parser.add_argument("--output", required=True, type=Path)
 parser.add_argument("--source-version", required=True)
 parser.add_argument("--target-version", required=True)
 parser.add_argument("--variant", required=True)
+parser.add_argument("--arch", choices=["x86_64", "aarch64"], default="x86_64")
 parser.add_argument("--payload-manifest", required=True, type=Path)
 args = parser.parse_args()
 SOURCE_VERSION = args.source_version
 TARGET_VERSION = args.target_version
+INSTANCE_TYPE = {"x86_64": "m6i.large", "aarch64": "m6g.large"}[args.arch]
 if SOURCE_VERSION == TARGET_VERSION:
     parser.error("The source and target versions must differ.")
 OUT = args.output.resolve()
@@ -39,8 +41,8 @@ MATRIX = {
         ("rebooted", SOURCE_VERSION, "A", {"action": "reboot"}),
     ],
     "rust-parameters": [
-        ("integrated", SOURCE_VERSION, "A", None),
-        ("rebooted", SOURCE_VERSION, "A", {"action": "reboot"}),
+        ("integrated", TARGET_VERSION, "A", None),
+        ("rebooted", TARGET_VERSION, "A", {"action": "reboot"}),
     ],
     "grub-update": [
         ("original", SOURCE_VERSION, "A", None),
@@ -100,11 +102,12 @@ for name, boots in MATRIX.items():
     text = (
         f'format = 1\nname = "{name}"\n'
         'summary = "Preserve Secure Boot, boot parameters and the ESP through real A/B transitions."\n'
-        'covers = ["release"]\nvariants = ["aws-k8s-1.37"]\narches = ["x86_64"]\n'
+        'covers = ["release"]\nvariants = ["aws-k8s-1.37"]\n'
+        f'arches = {json.dumps([args.arch])}\n'
         'host = "changes-host"\nbaseline = false\n'
         + ('logic = "ab-update"\n' if updates else '')
         +
-        '[instance]\nx86_64 = "m6i.large"\n'
+        f'[instance]\n{args.arch} = {json.dumps(INSTANCE_TYPE)}\n'
     )
     for boot, version, bank, transition in boots:
         text += f'\n[[boot]]\nid = "{boot}"\nwithin-s = 1800\nexpect-version = "{version}"\n'

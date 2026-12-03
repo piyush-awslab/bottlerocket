@@ -10,16 +10,17 @@ The existing GRUB AMI must run `SOURCE_VERSION`. The packaged Rust AMI must run
 the TUF root trusted by both images. Ordinary updates preserve the installed
 ESP; these tests do not migrate an existing GRUB installation to Rust.
 
-The suite currently targets x86_64 EC2 UEFI instances with NitroTPM. It requires
-Python 3.11 or newer, `lz4`, a built Construct checkout, AWS credentials in the
-usual provider chain, and the permissions required by Construct. Do not put
-credentials or signing keys in this directory.
+The suite targets x86_64 and aarch64 EC2 UEFI instances with NitroTPM. It
+requires Python 3.11 or newer, `lz4`, a built Construct checkout, AWS credentials
+in the usual provider chain, and the permissions required by Construct. Do not
+put credentials or signing keys in this directory.
 
 ## Prepare the definitions
 
-Set the source and target versions, variant, final target archive directory,
-and Construct checkout. The archive directory must contain exactly one real
-BOOT, ROOT and HASH `.lz4` file.
+Set the source and target versions, variant, architecture, final target archive
+directory, and Construct checkout. Use `x86_64` or `aarch64` for `ARCH`, matching
+both AMIs and their update payloads. The archive directory must contain exactly
+one real BOOT, ROOT and HASH `.lz4` file.
 
 ```sh
 ./payload-manifest.py "$TARGET_ARCHIVES" target-payload.json
@@ -29,18 +30,23 @@ BOOT, ROOT and HASH `.lz4` file.
   --source-version "$SOURCE_VERSION" \
   --target-version "$TARGET_VERSION" \
   --variant "$VARIANT" \
+  --arch "$ARCH" \
   --payload-manifest target-payload.json
 brtest list --repo prepared/test-repo --format json
 ```
 
 The generator copies Construct's current allowlist and its documentation into
 the prepared fixture repository. `prepared/matrix.json` records the expected
-version, slot and transition for each boot.
+version, slot and transition for each boot. If you omit `--arch`, the generator
+uses `x86_64`. The default instance type is `m6i.large` for `x86_64` and
+`m6g.large` for `aarch64`.
 
 ## Run the matrix
 
 Provide a fresh run prefix, the GRUB source AMI, the packaged Rust target AMI,
-and a Construct update-repository descriptor. Supply the usual infrastructure
+and a Construct update-repository descriptor. Set `INSTANCE_TYPE` to an instance
+type that supports your architecture and NitroTPM. Use the default above or
+select another family with `--instance-type`. Supply the usual infrastructure
 arguments for your account:
 
 ```sh
@@ -49,7 +55,7 @@ common=(
   --update-repo "$UPDATE_REPO"
   --region "$REGION"
   --instance-profile "$INSTANCE_PROFILE"
-  --instance-type m6i.large
+  --instance-type "$INSTANCE_TYPE"
   --subnet "$SUBNET"
   --security-group "$SECURITY_GROUP"
   --runs-dir runs
@@ -103,5 +109,6 @@ evidence. A reboot command can lose its transport during shutdown; the new
 kernel boot ID is the independent reboot evidence.
 
 The extra `grub-parameters` and `rust-parameters` definitions provide a
-two-boot parameter preflight. Both expect the source version. They use the
-normal `--ami` argument and do not require `--update-repo`.
+two-boot parameter preflight. `grub-parameters` expects the source version, and
+`rust-parameters` expects the target version. They use the normal `--ami`
+argument and do not require `--update-repo`.
