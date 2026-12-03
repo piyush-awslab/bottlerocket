@@ -18,6 +18,11 @@ However, because these local profiles offer direct access to private key materia
 
 Different profiles can be [specified at build time](#specify-a-profile-at-build-time) to use a custom set of keys.
 
+Variants with `rust-bootloader = true` use a separate `bootloader-sign` identity issued by the db CA.
+The Rust loader embeds the public vendor certificate and config signing key.
+Kernels remain signed by the vendor's code signing identity, and slot configuration retains its detached signature.
+Keep the vendor CA out of firmware's db so firmware cannot load a raw kernel without the loader's authenticated command line.
+
 ## Create a profile with local resources
 
 The `generate-local-sbkeys` tool can be used to create a local Secure Boot Keys profile.
@@ -76,6 +81,13 @@ CONFIG_SIGN_KEY="arn:aws:kms:us-west-2:999999999999:key/cccccccc-cccc-cccc-cccc-
   --config-sign-key "${CONFIG_SIGN_KEY}" \
   --output-dir "${PWD}/my-aws-profile"
 ```
+
+For the Rust loader, pass `--mode rust` and replace `--shim-sign-key` with
+`--bootloader-sign-key`, using a separate KMS key for the loader.
+Rust mode requires RSA keys and an RSA CA signing algorithm.
+The default `SHA384WITHRSA` is supported, along with `SHA256WITHRSA` and `SHA512WITHRSA`.
+The vendor, code, and config signing identities stay the same across a GRUB to Rust transition so each installed loader can authenticate update payloads.
+The existing `--mode uki` uses the UKI signing identity and has no A/B slot configuration.
 
 To generate the profile, the IAM user or role should have a policy like this:
 

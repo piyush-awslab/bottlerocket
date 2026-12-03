@@ -125,6 +125,7 @@ genca db "Bottlerocket Secure Boot Database CA"
 genca vendor "Bottlerocket Secure Boot Vendor CA"
 
 genkey db shim-sign "Bottlerocket Shim Signing Key"
+genkey db bootloader-sign "Bottlerocket Rust Bootloader Signing Key"
 genkey vendor code-sign "Bottlerocket Code Signing Key"
 
 genkey db uki-sign "Bottlerocket UKI Signing Key"
@@ -162,6 +163,7 @@ cp -t "${OUTPUT_DIR}" \
   db.{key,crt} \
   vendor.{key,crt} \
   shim-sign.{key,crt} \
+  bootloader-sign.{key,crt} \
   code-sign.{key,crt} \
   uki-sign.{key,crt} \
   config-sign.key \
