@@ -60,12 +60,13 @@ loader passes the same tests.
 
 ## Current results
 
-The following results were recorded on December 3, 2026. The tested loader
-source is kernel-kit commit `6b245f241c857fb29c8fbd98fed382d31185498c`.
-Both loader RPMs were built with the complete modified SDK, and both images
-were assembled through Twoliter's normal image build.
+The following results were recorded on December 3, 2026. The loader source is
+kernel-kit commit `6b245f241c857fb29c8fbd98fed382d31185498c`. The working ARM
+loader uses the complete official Rust 1.98.0 compiler distribution, including
+its matching LLVM and UEFI standard library. Its RPM and image were built
+through the normal package and Twoliter image paths.
 
-| Check | x86_64 | AArch64 |
+| Check | x86_64 | AArch64 with Rust 1.98.0 |
 | --- | --- | --- |
 | Actual package inventory, loader code, trust, signatures, and update archives | Pass | Pass |
 | Local Secure Boot with and without TPM | Pass | Pass |
@@ -73,75 +74,72 @@ were assembled through Twoliter's normal image build.
 | Local wrong firmware key and modified kernel/configuration refusal | Pass | Pass |
 | Local absent bootconfig, retry exhaustion, and vendor dbx revocation | Pass | Pass |
 | Complete offline dm-verity tree and one-bit corruption refusal | Pass | Pass |
-| Packaged Rust EC2 userspace and effective boot settings | Pass | Fails before kernel handoff |
-| Rust live PCR replay and Twoliter predictions | Pass | Blocked by initial boot |
-| Rust update, downgrade, rollback, and automatic corruption recovery | Pass | Blocked by initial boot |
+| Packaged Rust EC2 userspace and effective boot settings | Pass | Pass on four families |
+| Rust live PCR replay and Twoliter predictions | Pass | Pass on four families |
+| Rust update, downgrade, rollback, and automatic corruption recovery | Pass | Pass on four families |
 
-The four x86 Construct lanes passed 725 checks across 22 observed boots.
-They cover an existing GRUB installation consuming the new payload, a Rust
-installation booting both releases, rollback, automatic ROOT and BOOT fault
-recovery, and a clean updater retry after each fault. Every transition
-preserved Secure Boot, firmware trust, installed ESP bytes, and bootconfig.
-The requested nondefault init log level was effective on all 18 boots after
-configuration. On the first packaged EC2 boot, all 14 captured live PCRs
-matched event-log replay, and all 12 Twoliter predictions matched the TPM.
-The x86 local controls also passed legacy BIOS boot, retry exhaustion, and
-vendor-certificate revocation through firmware dbx.
+The four x86 Construct lanes passed their assertions across 725 recorded
+checks and 22 observed boots. The same four lanes passed on each ARM family,
+covering 2,900 recorded checks and 88 boots. The ARM runs contain 2,196 passing
+assertions, 632 information reads, and 72 reboot commands whose transports
+ended during reboot. Subsequent boot identities and transition checks verify
+those reboots. Every selected run passed evidence validation, independent
+judgment, and the transition verifier.
 
-The tested OS disk SHA256 values are:
+The ARM families were `m6g`, `g5g`, `m7g`, and `m8g`. Tests used `m6g.large`,
+`m7g.medium`, and `m8g.medium`. G5g used successful `g5g.xlarge` runs across two
+availability zones and `g5g.2xlarge` for BOOT corruption recovery. Earlier
+capacity failures remain recorded as UNKNOWN. Some attempt wrappers also
+reported resource-inventory errors. A separate final provider check confirmed
+all 16 selected instances terminated and all 32 exact EBS volumes and 16
+network interfaces were absent.
+
+These lanes cover installed GRUB consuming the new payload, Rust booting both
+releases, rollback, automatic ROOT and BOOT fault recovery, and a clean
+updater retry after each fault. Every transition preserved Secure Boot,
+firmware trust, installed ESP bytes, and bootconfig. Repeated and quoted
+kernel values, a flag, and the requested init log level remained effective.
+On the captured initial Rust boot of each ARM family, all 14 PCR replays and
+all 12 Twoliter predictions matched the live TPM. This measurement result
+covers that captured boot, not full event-log replay after every transition.
+The x86 initial boot passed the same measurement checks.
+
+The qualified OS disk SHA256 values are:
 
 - x86_64: `4304943080d7d745e8ee14900d8f4cd9a4466169f42f87d58315718fce630955`
-- AArch64: `14b695b25ccd8bbded7946691027786601a127b9146db7c59c0a6c0d13b06f4f`
+- AArch64 with Rust 1.98.0: `9807709663524402bb616e6cd7f21d2d8e5f05f73ed0537ef5572532956f0b90`
 
-A fresh live ARM attempt reproduced the unchanged packaged image's boot
-failure on `m6g.large`, `g5g.xlarge`, `m7g.medium`, and `m8g.medium`. Each
-console stops after `BRBOOT SecureBoot=1`, before kernel handoff or SSM.
-The capability inventory has no `m5g` family; `m6g` supplies the Graviton2
-general-purpose test. Wrong firmware trust, modified configuration bytes,
-modified configuration signatures, and unsigned kernels produce their
-intended refusals on all four families. A generic stalled boot does not
-satisfy any refusal test.
+The original ARM image built with Rust 1.99 stopped after
+`BRBOOT SecureBoot=1` on all four families. Matched SDK and official Rust 1.99
+controls also failed to reach userspace during their bounded observations.
+The unchanged loader source boots with Rust 1.98.0. This establishes a
+compiler-dependent compatibility problem; its precise mechanism remains
+unproven. The earlier failed attempts remain separate from the passing runs.
 
-All four Construct lanes were attempted on each ARM family with the same
-assertions and 1800-second boot deadlines used for x86. All twelve Rust
-update and corruption lanes timed out on their initial boot. Each records
-an AWS console observation and zero guest checks. Construct reports UNKNOWN.
-Rust update, recovery, settings consumption, PCR replay, and prediction
-assertions remain unexecuted on ARM.
+The maintained SDK change installs the complete Rust 1.98.0 distribution
+under `/usr/libexec/rust-uefi`. Only the ARM loader package selects it. Normal
+SDK builds, UEFI checks, ARM and x86 loader RPMs, and an unchanged ARM
+`static-pods` package have passed on an x86 build host. Observed compiler and
+linker executions confirm the selection. Default compiler payloads match the
+baseline. Newly built loader files differ from the qualified files in eight
+CodeView identifier bytes, so they retain distinct artifact identities.
+Native ARM SDK/package checks and the full maintained-kit image qualification
+are still in progress. The table above applies to the qualified images named
+here and does not inherit results for the final maintained image.
 
-The GRUB update lane passes on all four ARM families, with 186 checks and
-six distinct boots per family. Its 744 checks and 24 boots verify installed
-GRUB consuming the new payload, rollback, downgrade, effective kernel and
-init settings, and unchanged ESP and firmware trust. These are GRUB subset
-results. They do not establish Rust update compatibility.
+The remaining live firmware matrix is also in progress. Original no-TPM
+captures booted but failed while collecting evidence with an unavailable host
+command; those attempts remain UNKNOWN. The corrected capture uses available
+sysfs and device listings and passed independent review against retained live
+data and adverse inputs. Local firmware tests remain distinct from live
+firmware qualification.
 
-Account-managed SSM automation installed Chronicle in the control containers
-of all four GRUB test instances. The retained installer has no explicit host
-bootloader, trust, settings, updater, or reboot operation, and subsequent host
-assertions match. The downloaded RPM and historical default SSM document
-version are unbound, so the control-container environment is not fully pinned.
-Those external commands are excluded from the Construct check counts.
-
-The seven remaining live firmware cases produced 24 early stalls and four
-g5g capacity gaps. They cover no-TPM boot, modified kernel bytes, missing
-bootconfig, retry fallback, vendor dbx revocation, and the two alternate
-kernel series. The final isolated g5g retry exhausted all twelve configured
-launch invocations after the update instances terminated. No additional
-instance launched. The g5g no-TPM, modified-kernel, missing-bootconfig, and
-vendor-dbx rows remain capacity-blocked. None of the early stalls establishes
-the required handoff, rejection, or fallback.
-
-Three additional ARM local controls pass. They cover absent optional
-bootconfig, exhausted A retries followed by B selection, and vendor
-certificate revocation through firmware dbx. The local fallback check uses
-a second QEMU invocation and does not prove automatic cloud recovery.
-
-Diagnostic reads match the successful local run through the first
-certificate's TBSCertificate header. An ordinary diagnostic using the same
-already-owned CMS content stalls inside its count-only decoder before the
-normal verification call. The input bytes match, but the cause and production
-fix remain unproven. Local ARM success does not establish cloud boot,
-settings, TPM, or Rust update compatibility.
+Account-managed SSM automation installed Chronicle in control containers.
+The retained installer has no explicit host bootloader, trust, settings,
+updater, or reboot operation, and subsequent host assertions match. The
+downloaded RPM and historical default SSM document version are unbound, so
+the control-container environment is not fully pinned. Those external
+commands are excluded from the Construct check counts.
 
 ## Reproduce the checks
 
