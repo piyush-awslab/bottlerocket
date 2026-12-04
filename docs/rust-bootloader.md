@@ -26,15 +26,17 @@ The qualification tests set repeated and quoted kernel values, a flag, and
 an init parameter through the API. They inspect `/proc/bootconfig`,
 `/proc/cmdline`, and the effective init log level after reboot and updates.
 
-Ordinary updates preserve the installed ESP. Updating a GRUB installation
-therefore keeps GRUB, which must boot the new payload. A fresh Rust
-installation must also boot compatible older payloads. Neither the feature
-nor these tests provide an ESP migration or loader trust rotation procedure.
+Ordinary A/B updates preserve the installed ESP. They do not migrate a GRUB
+installation to Rust. GRUB remains installed and boots the new payload.
+A fresh Rust installation must also boot compatible older payloads.
+Neither the feature nor these tests provide an ESP migration or loader
+trust rotation procedure.
 The x86 BIOS path retains GRUB.
 
 The feature requires Secure Boot and the standard unencrypted image layout.
 It rejects UKI, EIF, standalone, and encrypted image combinations.
 Default variants and published dependency pins remain unchanged.
+Merging the ARM loader package requires a coordinated SDK release.
 
 ## Historical coverage
 
@@ -58,88 +60,184 @@ changes:
 These historical results define coverage. They are not evidence that the new
 loader passes the same tests.
 
-## Current results
+## Qualification status
 
-The following results were recorded on December 3, 2026. The loader source is
-kernel-kit commit `6b245f241c857fb29c8fbd98fed382d31185498c`. The working ARM
-loader uses the complete official Rust 1.98.0 compiler distribution, including
-its matching LLVM and UEFI standard library. Its RPM and image were built
-through the normal package and Twoliter image paths.
+This draft records results available on December 4, 2026 at 02:25 UTC.
+Full ARM qualification is incomplete. The maintained image has completed
+all four Construct cases and initial measured-boot checks on M6g, M7g, and
+M8g. G5g has completed one Construct case. Live no-TPM cases passed on M6g
+and M7g. The remaining G5g and live firmware checks are incomplete.
 
-| Check | x86_64 | AArch64 with Rust 1.98.0 |
-| --- | --- | --- |
-| Actual package inventory, loader code, trust, signatures, and update archives | Pass | Pass |
-| Local Secure Boot with and without TPM | Pass | Pass |
-| Local signed Linux 6.1, 6.12, and 6.18 handoff | Pass | Pass |
-| Local wrong firmware key and modified kernel/configuration refusal | Pass | Pass |
-| Local absent bootconfig, retry exhaustion, and vendor dbx revocation | Pass | Pass |
-| Complete offline dm-verity tree and one-bit corruption refusal | Pass | Pass |
-| Packaged Rust EC2 userspace and effective boot settings | Pass | Pass on four families |
-| Rust live PCR replay and Twoliter predictions | Pass | Pass on four families |
-| Rust update, downgrade, rollback, and automatic corruption recovery | Pass | Pass on four families |
+### Maintained compiler and image
 
-The four x86 Construct lanes passed their assertions across 725 recorded
-checks and 22 observed boots. The same four lanes passed on each ARM family,
-covering 2,900 recorded checks and 88 boots. The ARM runs contain 2,196 passing
-assertions, 632 information reads, and 72 reboot commands whose transports
-ended during reboot. Subsequent boot identities and transition checks verify
-those reboots. Every selected run passed evidence validation, independent
-judgment, and the transition verifier.
+The SDK installs the complete official Rust 1.98.0 compiler distribution
+with its matching LLVM and AArch64 UEFI standard library under
+`/usr/libexec/rust-uefi`.
+The loader package selects that compiler only when `_cross_arch` is
+`aarch64`. The x86 loader and ordinary packages use the SDK compiler.
+The current compiler selection is in kernel-kit commit
+`1061ab399b31b1fcce41380cc08ce10a2831eece` and SDK commit
+`d387777ce218f8b8da13ec7a2f21c78f7e32796d`.
 
-The ARM families were `m6g`, `g5g`, `m7g`, and `m8g`. Tests used `m6g.large`,
-`m7g.medium`, and `m8g.medium`. G5g used successful `g5g.xlarge` runs across two
-availability zones and `g5g.2xlarge` for BOOT corruption recovery. Earlier
-capacity failures remain recorded as UNKNOWN. Some attempt wrappers also
-reported resource-inventory errors. A separate final provider check confirmed
-all 16 selected instances terminated and all 32 exact EBS volumes and 16
-network interfaces were absent.
+The maintained AArch64 image was assembled through the normal package, kit,
+and Twoliter paths on an x86 build host. Its kernel-kit loader source is
+based on `6b245f241c857fb29c8fbd98fed382d31185498c`, with the maintained
+compiler selection. The actual loader RPM has SHA256
+`f105c500f925780ad9bd87569808c5cbc8066d6261f7d99bb5ec79125a81f3ae`.
+The normal Linux 6.18 OS disk has SHA256
+`e93d46dce069a9d9528628eaaae46432469b8337eefcbcaef0b785e1cb4cefca`.
+Its private `us-west-2` AMI is `ami-0acd92a33cd5edce2`.
+This image has a distinct identity from the historical experimental image.
 
-These lanes cover installed GRUB consuming the new payload, Rust booting both
-releases, rollback, automatic ROOT and BOOT fault recovery, and a clean
-updater retry after each fault. Every transition preserved Secure Boot,
+### Maintained local checks
+
+All nine local command stages passed, including the firmware matrix,
+its controls, and signed TUF repository build and verification.
+Twelve fresh firmware cases passed across 13 boots. They cover boot with
+and without TPM, wrong firmware enrollment, modified and unsigned kernels,
+modified configuration and signatures, absent bootconfig, retry fallback,
+vendor certificate revocation, and Linux 6.1 and 6.12.
+
+The Linux 6.1 and 6.12 cases use complete matched OS and DATA images, with
+their own kernel modules and compatible filesystem profile. Both reached
+Bottlerocket userspace with Secure Boot and TPM measurements. These results
+replace neither live firmware tests nor workload qualification.
+
+### Maintained Construct and measured-boot checks
+
+The four Construct cases are `grub-update`, `rust-update`,
+`rust-corrupt-root`, and `rust-corrupt-boot`. Each completed family passed
+all four cases and all 16 original identity, validation, judgment, and
+transition gates.
+
+| Family | Completed cases | Passed gates | Distinct boots | Raw observations | Initial measured boot |
+| --- | --- | --- | --- | --- | --- |
+| M6g | 4 | 16 | 22 | 725 | 14 PCR replays and 12 predictions passed |
+| M7g | 4 | 16 | 22 | 726 | 14 PCR replays and 12 predictions passed |
+| M8g | 4 | 16 | 22 | 725 | 14 PCR replays and 12 predictions passed |
+| G5g | 1 of 4 | 4 | 6 | 189 | Pending |
+
+The completed M6g, M7g, and M8g cases cover installed GRUB consuming the
+new payload, Rust booting both releases, rollback, automatic ROOT and BOOT
+fault recovery, and a clean updater retry after each fault.
+Completed transitions preserved Secure Boot,
 firmware trust, installed ESP bytes, and bootconfig. Repeated and quoted
 kernel values, a flag, and the requested init log level remained effective.
-On the captured initial Rust boot of each ARM family, all 14 PCR replays and
-all 12 Twoliter predictions matched the live TPM. This measurement result
-covers that captured boot, not full event-log replay after every transition.
-The x86 initial boot passed the same measurement checks.
 
-The qualified OS disk SHA256 values are:
+Each of M6g, M7g, and M8g recorded 549 PASS observations, 158 INFO observations,
+and 18 ERROR observations from reboot transports that ended during reboot.
+Subsequent distinct boot identities and the original transition gates passed.
+M7g also retains one FAIL observation for an initial repository HTTP 403.
+Its original retry returned HTTP 200 within 28 seconds, inside the original
+120-second window. All final case gates passed. The exact cause of the
+initial HTTP 403 is unproved.
 
-- x86_64: `4304943080d7d745e8ee14900d8f4cd9a4466169f42f87d58315718fce630955`
-- AArch64 with Rust 1.98.0: `9807709663524402bb616e6cd7f21d2d8e5f05f73ed0537ef5572532956f0b90`
+The measured-boot results cover one captured initial packaged boot per
+family. They do not establish PCR replay or prediction verification after
+every reboot. Each completed family has exact cleanup evidence for its four
+terminated instances, eight absent EBS volumes, four absent network
+interfaces, and removed run grants. Private test AMIs and snapshots remain
+retained separately.
+
+G5g completed `rust-update` on `g5g.2xlarge` in `us-east-1a`. All four
+original gates passed across six boots and 189 observations. The observations
+contain 141 PASS, 43 INFO, and five reboot transport ERROR results. Subsequent
+boot identities and transition checks passed. Exact cleanup confirmed the
+instance terminated, both EBS volumes and its network interface absent, and
+the run grant removed.
+
+At this cutoff, G5g `grub-update` remains in progress. Its ROOT and BOOT
+corruption cases and initial measured-boot verification remain pending.
+Earlier western and eastern attempts retain their original UNKNOWN verdicts
+and failure records. Those attempts do not count as passing cases.
+
+### Native ARM build checks
+
+Native ARM SDK checks, both loader RPM builds, and the unchanged ARM
+`static-pods` package check passed. Observed compiler and linker executions
+confirm that only the ARM loader selects the private compiler.
+The native-produced EFI files differ from the x86-host files beyond their
+CodeView identifiers and retain separate artifact identities.
+
+The native-produced ARM EFI passed local boot and refusal controls plus one
+live M6g userspace check. The native-produced x86 EFI passed local boot and
+refusal controls. These runtime tests substitute only the EFI executable in
+existing images. They do not qualify a full kit built on a native ARM host,
+the complete firmware matrix, or settings and in-place updates for those
+exact EFI files. The native builder and the live test instance have separate
+completed cleanup evidence.
+
+### Live firmware checks
+
+The final maintained-image firmware matrix is incomplete. Completed initial
+TPM boots on M6g, M7g, and M8g do not complete their remaining firmware cases.
+The maintained-image no-TPM cases passed on M6g and M7g. Independent review
+replayed all 14 host checks and verified all six console checks per family.
+Exact cleanup confirmed both instances terminated and all four EBS volumes
+and two network interfaces absent.
+
+Their first invocation stopped before observation while AWS reported pending
+instances without complete volume mappings. Those original UNKNOWN results
+remain recorded. Continuation on the same instances completed the original
+no-TPM checks. M8g no-TPM remains in progress after a local preparation
+failure before any instance launch. No M8g no-TPM pass is included here.
+The remaining live firmware cases are pending.
+
+Static private firmware publications are complete in `us-west-2` and
+`us-east-1`. Publication does not establish a live firmware result.
+
+Earlier no-TPM attempts booted but failed during evidence collection because
+a host command was unavailable. Those attempts remain UNKNOWN. Earlier
+wrong-enrollment UNKNOWN verdicts also remain unchanged. A paired refusal
+inference concerns changed PK, KEK, and `db` enrollment. It does not isolate
+`db`, capture the negative guest's Secure Boot state, or establish equality
+of complete firmware variable stores.
+
+The final firmware results, consolidated publication inventory, and evidence
+index remain pending. Local QEMU results and historical images do not supply
+those results.
+
+### Historical experimental images
+
+The December 3 results apply to the following historical OS disks:
+
+- x86_64 SHA256 `4304943080d7d745e8ee14900d8f4cd9a4466169f42f87d58315718fce630955`.
+- AArch64 with Rust 1.98.0 SHA256 `9807709663524402bb616e6cd7f21d2d8e5f05f73ed0537ef5572532956f0b90`.
+
+Their local checks passed package and trust inspection, Secure Boot with and
+without TPM, signed Linux 6.1, 6.12, and 6.18 handoff, authentication refusal,
+absent bootconfig, retry exhaustion, vendor revocation, and offline dm-verity
+verification. A kernel handoff using a shared root image does not qualify
+that kernel series' modules or workload.
+
+The x86 image passed four Construct cases across 725 observations and
+22 boots. The experimental ARM image passed four cases on each of M6g, G5g,
+M7g, and M8g, totaling 2,900 observations and 88 boots. The ARM observations
+contain 2,196 PASS, 632 INFO, and 72 reboot transport ERROR results.
+All selected runs passed their validation, judgment, and transition gates.
+Each initial Rust boot passed 14 PCR replays and 12 Twoliter predictions.
+
+The historical ARM tests used `m6g.large`, `m7g.medium`, and `m8g.medium`.
+Successful G5g runs used `g5g.xlarge` across two availability zones and
+`g5g.2xlarge` for BOOT corruption recovery. Earlier capacity failures remain
+UNKNOWN. Some attempt wrappers reported resource-inventory errors.
+A final provider check confirmed all 16 selected instances terminated and
+all 32 exact EBS volumes and 16 network interfaces were absent.
 
 The original ARM image built with Rust 1.99 stopped after
 `BRBOOT SecureBoot=1` on all four families. Matched SDK and official Rust 1.99
-controls also failed to reach userspace during their bounded observations.
-The unchanged loader source boots with Rust 1.98.0. This establishes a
-compiler-dependent compatibility problem; its precise mechanism remains
-unproven. The earlier failed attempts remain separate from the passing runs.
-
-The maintained SDK change installs the complete Rust 1.98.0 distribution
-under `/usr/libexec/rust-uefi`. Only the ARM loader package selects it. Normal
-SDK builds, UEFI checks, ARM and x86 loader RPMs, and an unchanged ARM
-`static-pods` package have passed on an x86 build host. Observed compiler and
-linker executions confirm the selection. Default compiler payloads match the
-baseline. Newly built loader files differ from the qualified files in eight
-CodeView identifier bytes, so they retain distinct artifact identities.
-Native ARM SDK/package checks and the full maintained-kit image qualification
-are still in progress. The table above applies to the qualified images named
-here and does not inherit results for the final maintained image.
-
-The remaining live firmware matrix is also in progress. Original no-TPM
-captures booted but failed while collecting evidence with an unavailable host
-command; those attempts remain UNKNOWN. The corrected capture uses available
-sysfs and device listings and passed independent review against retained live
-data and adverse inputs. Local firmware tests remain distinct from live
-firmware qualification.
+controls also failed to reach userspace during bounded observations.
+The unchanged loader source boots with Rust 1.98.0. These results establish
+a compiler-dependent compatibility problem. The precise Rust 1.99 failure
+mechanism remains unproved. The failed attempts remain separate from passing
+runs. Historical successes do not transfer to the maintained image.
 
 Account-managed SSM automation installed Chronicle in control containers.
 The retained installer has no explicit host bootloader, trust, settings,
-updater, or reboot operation, and subsequent host assertions match. The
-downloaded RPM and historical default SSM document version are unbound, so
-the control-container environment is not fully pinned. Those external
-commands are excluded from the Construct check counts.
+updater, or reboot operation, and subsequent host assertions match.
+The downloaded RPM and historical default SSM document version are unbound,
+so the control-container environment is not fully pinned. Those external
+commands are excluded from the Construct observation counts.
 
 ## Reproduce the checks
 
@@ -193,5 +291,8 @@ VMware and other untested firmware are not qualified by QEMU or EC2 results.
 Booting another kernel series with a common root image tests the loader's
 kernel handoff; it does not test that variant's full workload or modules.
 An unconfigured Kubernetes image does not establish node join or conformance.
+The G5g boot tests do not establish GPU workload support. KMS and ACM PCA
+signing paths are not qualified by these local signing profiles.
 Source tests, hand-assembled probe images, and earlier AMIs do not replace
-tests of the final SDK-built package and assembled image.
+tests of the final SDK-built package and assembled image. No result here
+establishes passing CI or merge readiness for the five draft pull requests.
