@@ -60,18 +60,25 @@ changes:
 These historical results define coverage. They are not evidence that the new
 loader passes the same tests.
 
+Comparison with the executed x86 tests found that the maintained ARM plan
+covers every architecture-applicable behavior. It retains the four Construct
+cases, their original predicates and transition verifier, and all 12 firmware
+case definitions. No additional runtime case is required by that comparison.
+The planned cases still need their own passing results.
+
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 04:30 UTC.
+This draft records results available on December 4, 2026 at 05:55 UTC.
 Full ARM qualification is incomplete. The maintained image has completed
 all four Construct cases and initial measured-boot checks on M6g, M7g, and
-M8g. The G5g D3 matrix failed in its shutdown observer despite passing guest
-checks. Its fresh D5 rerun remains in the first case. Live no-TPM and
-modified-kernel refusal cases passed on M6g, M7g, and M8g. The remaining
-G5g and live firmware checks are incomplete.
+M8g. G5g attempts D3 and D5 remain FAIL. The fresh D6 attempt is in its first
+case and contributes no completed case or measured-boot result at this cutoff.
+Live no-TPM checks and all four kernel and configuration authentication
+refusal cases passed on M6g, M7g, and M8g. The remaining G5g and live
+firmware checks are incomplete.
 
-The five pull requests were recorded as open drafts in the 02:25 UTC
-snapshot. This status refresh includes no new remote PR inspection.
+A separate remote inspection for this refresh confirmed that all five pull
+requests remain open drafts. It does not establish passing CI.
 
 ### Maintained compiler and image
 
@@ -107,6 +114,13 @@ The Linux 6.1 and 6.12 cases use complete matched OS and DATA images, with
 their own kernel modules and compatible filesystem profile. Both reached
 Bottlerocket userspace with Secure Boot and TPM measurements. These results
 replace neither live firmware tests nor workload qualification.
+
+Six offline dm-verity controls passed on the maintained Linux 6.1.190,
+6.12.115, and 6.18.62 images. For each image, `veritysetup verify` returned 0
+for the original ROOT bytes and 2 for an independent copy with one changed
+bit. Each negative check reported verification failure at position 0.
+The original inputs remained unchanged. These regular-file checks do not
+establish boot or live qualification.
 
 ### Maintained Construct and measured-boot checks
 
@@ -159,19 +173,30 @@ EBS volumes, four absent network interfaces, and four removed run grants.
 No D3 measured-boot verification is claimed.
 
 A one-predicate observer fix passed 57 offline checks, including reproduction
-of the original failure and root replay. The fresh D5 rerun started at
-04:01 UTC. By the 04:30 UTC cutoff, its first `rust-update` case had reached
-userspace on the initial packaged boot, configured boot, first downgrade,
-rollback, and second downgrade. The 04:07 UTC console recorded
-`SecureBoot=1`, kernel measurement, `StartImage`, Bottlerocket 1.70.1, and
-multi-user startup. The original SSM checks recorded userspace on those boots.
+of the original failure and root replay. The D5 rerun completed `rust-update`
+with 189 observations and `grub-update` with 186 observations. Each case
+passed all four gates across six distinct boots and has exact cleanup evidence.
 
-The first D5 case has no terminal verdict at this cutoff. The complete D5
-matrix and initial measured-boot verification remain pending. Console
-measurement markers do not establish PCR replay or prediction verification.
-The observer failure is separate from the unproved Rust 1.99 failure
-mechanism. Earlier western and eastern attempts retain their original
-UNKNOWN verdicts and failure records.
+D5 remains FAIL. Its third case, `rust-corrupt-root`, failed before allocation
+because its 65-byte run ID exceeded Construct's 63-byte limit. Automatic
+cleanup failed at the same parser check. The fourth case did not run.
+Source review established that the rejected invocation could not reach
+allocation or grant creation. Two original exact-tag queries returned no
+instances, but the failed case has no exact cleanup PASS or fresh grant-absence
+proof. Passing D5 update cases do not complete the failed matrix.
+
+The fresh D6 attempt uses shorter IDs checked against Construct's actual
+`RunId` API. It started `rust-update` at 05:42 UTC on `g5g.2xlarge` in
+`us-east-1a`. By the 05:55 UTC cutoff, two guest boots had been observed.
+The initial console recorded `SecureBoot=1`, restored callback state, kernel
+measurement, `StartImage`, and Bottlerocket 1.70.1.
+
+The D6 case, complete matrix, and initial measured-boot verification remain
+incomplete at this cutoff. D3 and D5 results do not count toward D6.
+Console measurement markers do not establish PCR replay or prediction
+verification. These orchestration failures are separate from the unproved
+Rust 1.99 failure mechanism. Earlier western and eastern attempts retain
+their original UNKNOWN verdicts and failure records.
 
 ### Native ARM build checks
 
@@ -216,18 +241,21 @@ negative guest's volatile `SecureBoot` or `SetupMode`, or establish equality
 of complete firmware variable stores. The paired results do not replace the
 original UNKNOWN verdicts.
 
-The `kernel-bytes` refusal case passed on M6g, M7g, and M8g. Nine original
-console captures satisfy all five predicates for each family. They record
-Secure Boot and the intended kernel authentication failure, with no
-`StartImage` or Linux banner within the original observation window.
-Exact cleanup confirmed all three instances terminated and all six
-EBS volumes and three network interfaces absent.
-The original native process exited 0 and was drained.
+The `kernel-bytes`, `kernel-unsigned`, `config-bytes`, and `config-signature`
+refusal cases passed on M6g, M7g, and M8g. The original console captures
+satisfy all five predicates for each family and case. They record Secure Boot
+and the intended authentication failure, with no `StartImage` or Linux banner
+within the original observation window. Each case has exact cleanup evidence
+for three terminated instances, six absent EBS volumes, and three absent
+network interfaces. All four original native processes exited 0 and were
+drained. The final `config-signature` process completed at 05:54 UTC.
 
-At the 04:30 UTC cutoff, the western `kernel-unsigned` command remains in
-its original prelaunch checks. Other western firmware cases remain pending.
-No eastern live firmware case has run. Eastern preparation for D5 passed
-its offline review, which does not establish live qualification.
+At the 05:55 UTC cutoff, the western missing-bootconfig case remains in its
+original prelaunch checks. Retry fallback, vendor revocation, and the matched
+Linux 6.1 and 6.12 cases remain pending. All eleven eastern live firmware
+cases remain pending. Eastern C6 preparation passed offline review using
+the same published AMIs and complete matched OS and DATA images.
+Preparation does not establish live qualification.
 
 Static private firmware publications and the consolidated publication
 inventory are complete for `us-west-2` and `us-east-1`. The inventory
