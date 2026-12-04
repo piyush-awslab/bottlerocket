@@ -68,7 +68,7 @@ The planned cases still need their own passing results.
 
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 09:48 UTC.
+This draft records results available on December 4, 2026 at 12:27 UTC.
 Full ARM qualification is incomplete. The maintained image has completed
 all four Construct cases and initial measured-boot checks on M6g, M7g,
 M8g, and G5g. The G5g D6 matrix passed. D3 and D5 remain FAIL.
@@ -76,8 +76,12 @@ Live no-TPM, all four kernel and configuration authentication refusal cases,
 missing bootconfig, retry fallback, and vendor-certificate revocation passed
 on M6g, M7g, and M8g. Their matched Linux 6.1 continuation checks also
 passed after filesystem collection resumed on the retained instances.
-Linux 6.12 is running without a completed result. All eleven eastern
-live firmware cases remain pending.
+Linux 6.12 boot and host checks passed on all three western families.
+M7g passed the filesystem checks. M6g and M8g failed only the required
+growfs journal witness. A fresh M6g diagnostic reproduced a collection
+defect and measured a filesystem that fills its DATA partition.
+Corrected filesystem qualification and all eleven eastern live firmware
+cases remain pending.
 
 A separate remote inspection for this refresh confirmed that all five pull
 requests remain open drafts. It does not establish passing CI.
@@ -306,8 +310,24 @@ recorded. Exact cleanup confirmed three terminated instances, six absent
 EBS volumes, and three absent network interfaces. All recovery processes
 were drained.
 
-The western Linux 6.12 cases started at 09:48 UTC and have no completed
-result at this cutoff.
+The western Linux 6.12 cases completed at 12:17 UTC. All three families
+passed seven console checks and 13 host checks with Secure Boot and TPM.
+M7g passed all 18 filesystem checks. M6g and M8g failed only
+`filesystem_resized` because their captured unit journals lacked the
+required growfs success message. Those original FAIL verdicts remain
+recorded. Exact cleanup confirmed three terminated instances, six absent
+EBS volumes, and three absent network interfaces. The process exited 0
+and was drained. Its exit code does not make the failed cases pass.
+
+A fresh M6g instance on the same AMI reproduced that checker failure.
+The boot-scoped growfs journal contained the success message without
+`_SYSTEMD_UNIT` or `_SYSTEMD_INVOCATION_ID`. The collector's unit filter
+excluded it. On the same boot, `xfs_info` and read-only superblock inspection
+agreed on 5,242,368 blocks of 4,096 bytes. Their 21,472,739,328 bytes exactly
+matched the DATA partition capacity. All seven console and 13 host checks
+passed. This diagnosis does not retroactively supply geometry for the
+terminated instances. A distinct collector revision and fresh qualification
+evidence remain pending.
 
 All eleven eastern live firmware cases remain pending. The eastern runner
 accepted the D6 Construct and initial measured-boot evidence, but live
