@@ -65,26 +65,25 @@ Comparison with the executed x86 tests found that the maintained ARM plan
 covers every architecture-applicable behavior. It retains the four Construct
 cases, their original predicates and transition verifier, and all 12 firmware
 case definitions. No additional runtime case is required by that comparison.
-The planned cases still need their own passing results.
+The execution results below preserve each original verdict.
 
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 13:26 UTC.
-Full ARM qualification is incomplete. The maintained image has completed
-all four Construct cases and initial measured-boot checks on M6g, M7g,
-M8g, and G5g. The G5g D6 matrix passed. D3 and D5 remain FAIL.
-Live no-TPM, all four kernel and configuration authentication refusal cases,
-missing bootconfig, retry fallback, and vendor-certificate revocation passed
-on M6g, M7g, and M8g. Their matched Linux 6.1 continuation checks also
-passed after filesystem collection resumed on the retained instances.
-Fresh matched Linux 6.12 cases passed all console, host, and filesystem
-checks on all three western families. The earlier mixed Linux 6.12 attempt
-and the original diagnostic failure remain recorded separately.
-All eleven western live firmware cases have settled outcomes, including
-the original wrong-enrollment UNKNOWN verdicts and separate paired inference.
-All eleven eastern live firmware cases remain incomplete at this cutoff.
+This draft records reviewed evidence through December 4, 2026 at 17:08 UTC.
+The selected maintained-image runtime executions are complete on M6g, M7g,
+M8g, and G5g. All eleven firmware cases per family have reviewed outcomes
+and exact cleanup evidence. The original wrong-enrollment verdicts remain
+UNKNOWN on all four families, with separate paired inference results.
+Completion of the selected executions does not establish an all-PASS
+qualification or SDK release readiness.
 
-The retained remote inspection at 12:28 UTC confirmed that all five pull
+The maintained image passed all four Construct cases and initial
+measured-boot checks on M6g, M7g, M8g, and G5g D6. D3 and D5 remain FAIL.
+Measured-boot verification covers one initial packaged boot per family.
+The earlier western filesystem failures and diagnostic failure remain
+recorded separately from the completed matched-kernel results.
+
+The retained remote inspection at 16:53 UTC confirmed that all five pull
 requests were open drafts. It does not establish passing CI.
 
 ### Maintained compiler and image
@@ -205,7 +204,7 @@ interfaces, and four removed run grants. All case processes were drained.
 D6 also passed all 14 PCR replays and 12 predictions for one captured
 initial packaged boot. That boot recorded `SecureBoot=1` and `SetupMode=0`.
 These checks do not establish measured-boot verification after every reboot
-or complete the eastern firmware matrix.
+or establish any other firmware case.
 
 D3 and D5 results do not count toward D6, and their failed attempts remain
 unchanged. Their orchestration failures are separate from the unproved
@@ -230,8 +229,29 @@ completed cleanup evidence.
 
 ### Live firmware checks
 
-The final maintained-image firmware matrix is incomplete. Completed initial
-TPM boots on all four families do not complete their remaining firmware cases.
+The maintained-image firmware matrix has the following completed outcomes.
+The western column applies separately to M6g, M7g, and M8g. The eastern
+column applies to G5g. Initial TPM boot and measurement results are recorded
+above and are separate from these eleven cases.
+
+| Case | Western outcome | Eastern outcome |
+| --- | --- | --- |
+| 1 `packaged-no-tpm` | PASS | PASS |
+| 2 `wrong-db` | UNKNOWN, separate paired inference PASS | UNKNOWN, separate paired inference PASS |
+| 3 `kernel-bytes` | PASS | PASS |
+| 4 `kernel-unsigned` | PASS | PASS |
+| 5 `config-bytes` | PASS | PASS |
+| 6 `config-signature` | PASS | PASS |
+| 7 `missing-bootconfig` | PASS | PASS |
+| 8 `retry-fallback` | PASS | PASS |
+| 9 `vendorcert-dbx` | PASS | PASS |
+| 10 `kernel-6.1` | PASS | PASS |
+| 11 `kernel-6.12` | PASS | PASS |
+
+Completed case reviews include exact instance, volume, and network-interface
+cleanup. Retry-fallback also has separate temporary-snapshot cleanup
+records. These outcomes retain the original failed and UNKNOWN attempts
+described below.
 
 The maintained-image no-TPM cases passed on M6g, M7g, and M8g. Independent
 review replayed all 14 host checks and verified all six console checks per
@@ -343,12 +363,58 @@ interfaces. The original process exited 0 and was drained.
 The collector and integration test suites exited 0. Their outer wrapper
 exited 1 and remains a separate failed process record.
 
-All eleven eastern live firmware cases remain incomplete at this cutoff.
-The eastern runner accepted the D6 Construct and initial measured-boot
-evidence. The first no-TPM execution started, but this refresh includes no
-completed eastern live firmware verdict. Eastern preparation uses the same
-published AMIs and complete matched OS and DATA images. Preparation and
-admission do not establish live qualification.
+The eastern no-TPM case passed all six console and 14 host checks on G5g.
+Exact instance, volume, and network-interface cleanup completed. A
+supplementary shutdown capture reports `mdadm.shutdown` exit 127.
+Baseline equivalence remains unproved, so this result makes no broader
+clean-shutdown claim.
+
+The eastern `wrong-db` case completed its original observation window
+without reaching the loader or Linux and retains its UNKNOWN verdict.
+A separate paired evaluation passed as an inference that changed PK, KEK,
+and `db` enrollment refused the identical bootable image. It does not
+isolate `db`. The negative guest's volatile `SecureBoot` and `SetupMode`
+remain unobserved, and paired Boot-variable equality is unproved.
+The inference does not replace the original diagnostic result.
+
+The eastern `kernel-bytes`, `kernel-unsigned`, `config-bytes`, and
+`config-signature` cases passed all five original console predicates per
+case. The captures record `SecureBoot=1` and the intended authentication
+failure before kernel handoff or Linux startup. Exact cleanup completed
+for every case. Cleanup of wrong-enrollment and these four refusal cases
+used supplementary force termination after their original outcomes were
+recorded. Cleanup completion does not establish graceful guest shutdown.
+
+The eastern missing-bootconfig case passed all seven console and 13 host
+checks. The published PRIVATE input omitted optional `bootconfig.data`,
+and the initial boot reached userspace with Secure Boot and TPM.
+Exact cleanup completed. This case covers the first boot without the
+input, not later bootconfig generation or an update.
+
+The eastern retry-fallback case passed five first-boot refusal predicates,
+six persisted-GPT predicates, seven second-boot console predicates, and
+13 host predicates. Both GPT copies recorded zero A-slot tries and a
+successful B slot before the same instance restarted. The instance then
+booted BOOT-B and ROOT-B with Secure Boot and TPM. Exact instance, volume,
+and network-interface cleanup completed. Separate cleanup deleted the
+exact temporary GPT snapshot and verified its absence. The original
+`RETAIN_FOR_REVIEW` record remains unchanged.
+
+The eastern vendor-certificate revocation case passed all five original
+console predicates on G5g. The capture records `SecureBoot=1` and refusal
+because the signing certificate is revoked by firmware `dbx`. No kernel
+handoff or Linux startup appeared within the original observation window.
+Exact cleanup completed after supplementary force termination. This
+cleanup does not establish graceful guest shutdown.
+
+The eastern matched Linux 6.1.190 and 6.12.115 cases each passed all seven
+console checks, 13 host checks, and 18 filesystem checks on G5g. Each
+recorded `SecureBoot=1`, `SetupMode=0`, and a present TPM. The filesystem
+checks bind the kernel modules, XFS feature profile, mounted DATA volume,
+and preparation and resize state to the same original boot.
+Exact cleanup confirmed each instance terminated and both EBS volumes and
+its network interface absent. Neither case needed supplementary force
+termination. Their original runners and reviewers exited 0 and were drained.
 
 Static private firmware publications and the consolidated publication
 inventory are complete for `us-west-2` and `us-east-1`. The inventory
@@ -358,8 +424,12 @@ Earlier no-TPM attempts booted but failed during evidence collection because
 a host command was unavailable. Those attempts remain UNKNOWN. Earlier
 wrong-enrollment UNKNOWN verdicts also remain unchanged.
 
-The final eastern firmware results and runtime evidence index remain pending.
-Local QEMU results and historical images do not supply those results.
+The reviewed runtime evidence index maps all 20 x86 baseline rows to the
+four ARM families. Its 80 cells include four x86 BIOS exclusions and shared
+evidence, so they are not a count of independent boots. The index preserves
+all original verdicts and separates completed execution from SDK release
+readiness. Local QEMU results and historical images do not supply live
+case outcomes.
 
 ### Historical experimental images
 
