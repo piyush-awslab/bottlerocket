@@ -68,15 +68,15 @@ The planned cases still need their own passing results.
 
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 07:12 UTC.
+This draft records results available on December 4, 2026 at 08:42 UTC.
 Full ARM qualification is incomplete. The maintained image has completed
-all four Construct cases and initial measured-boot checks on M6g, M7g, and
-M8g. G5g attempts D3 and D5 remain FAIL. D6 has passed `rust-update`.
-Its `grub-update` case awaits final gates and cleanup at this cutoff.
-D6 corruption cases and measured-boot verification remain pending.
+all four Construct cases and initial measured-boot checks on M6g, M7g,
+M8g, and G5g. The G5g D6 matrix passed. D3 and D5 remain FAIL.
 Live no-TPM, all four kernel and configuration authentication refusal cases,
-missing bootconfig, and retry fallback passed on M6g, M7g, and M8g.
-The remaining G5g and live firmware checks are incomplete.
+missing bootconfig, retry fallback, and vendor-certificate revocation passed
+on M6g, M7g, and M8g. Their matched Linux 6.1 cases remain UNKNOWN after a
+filesystem collection failure. Recovery, Linux 6.12, and all eleven eastern
+live firmware cases remain incomplete.
 
 A separate remote inspection for this refresh confirmed that all five pull
 requests remain open drafts. It does not establish passing CI.
@@ -135,9 +135,10 @@ transition gates.
 | M6g | 4 | 16 | 22 | 725 | 14 PCR replays and 12 predictions passed |
 | M7g | 4 | 16 | 22 | 726 | 14 PCR replays and 12 predictions passed |
 | M8g | 4 | 16 | 22 | 725 | 14 PCR replays and 12 predictions passed |
+| G5g D6 | 4 | 16 | 22 | 727 | 14 PCR replays and 12 predictions passed |
 
-The completed M6g, M7g, and M8g cases cover installed GRUB consuming the
-new payload, Rust booting both releases, rollback, automatic ROOT and BOOT
+The completed M6g, M7g, M8g, and G5g D6 cases cover installed GRUB consuming
+the new payload, Rust booting both releases, rollback, automatic ROOT and BOOT
 fault recovery, and a clean updater retry after each fault.
 Completed transitions preserved Secure Boot,
 firmware trust, installed ESP bytes, and bootconfig. Repeated and quoted
@@ -186,28 +187,22 @@ allocation or grant creation. Two original exact-tag queries returned no
 instances, but the failed case has no exact cleanup PASS or fresh grant-absence
 proof. Passing D5 update cases do not complete the failed matrix.
 
-The fresh D6 attempt uses shorter IDs checked against Construct's actual
-`RunId` API. It started `rust-update` at 05:42 UTC on `g5g.2xlarge` in
-`us-east-1a`. That case passed all four original identity, validation,
-judgment, and transition gates across six distinct boots and 189 observations.
-The observations retain 141 PASS, 43 INFO, and five reboot transport ERROR
-results. The observer and original case process returned 0. Exact cleanup
-confirmed one terminated instance, two absent EBS volumes, one absent network
-interface, and the removed run grant. All case processes were drained.
+The fresh D6 attempt used shorter IDs checked against Construct's actual
+`RunId` API. On `g5g.2xlarge` in `us-east-1a`, all four cases passed all
+16 original identity, validation, judgment, and transition gates across
+22 distinct boots and 727 observations. The observations retain 549 PASS,
+158 INFO, 18 reboot transport ERROR, and two initial readiness FAIL results.
+The original gates passed without reruns. Exact cleanup confirmed four
+terminated instances, eight absent EBS volumes, four absent network
+interfaces, and four removed run grants. All case processes were drained.
 
-At the 07:12 UTC cutoff, D6 `grub-update` had 188 observations and six
-distinct boot identities. The observed releases were 1.70.0, 1.70.0, 1.70.1,
-1.70.0, 1.70.1, and 1.70.0. Two initial readiness commands returned 1,
-and five original reboot transports retain null exit results.
-Original shutdown and cleanup were still running. Final case gates and the
-verdict were pending, so this case has no completed PASS result at the cutoff.
+D6 also passed all 14 PCR replays and 12 predictions for one captured
+initial packaged boot. That boot recorded `SecureBoot=1` and `SetupMode=0`.
+These checks do not establish measured-boot verification after every reboot
+or complete the eastern firmware matrix.
 
-The D6 corruption cases, complete matrix, and initial measured-boot
-verification remain incomplete. D3 and D5 results do not count toward D6.
-The initial D6 console recorded `SecureBoot=1`, restored callback state,
-kernel measurement, `StartImage`, and Bottlerocket 1.70.1.
-Console measurement markers do not establish PCR replay or prediction
-verification. These orchestration failures are separate from the unproved
+D3 and D5 results do not count toward D6, and their failed attempts remain
+unchanged. Their orchestration failures are separate from the unproved
 Rust 1.99 failure mechanism. Earlier western and eastern attempts retain
 their original UNKNOWN verdicts and failure records.
 
@@ -230,7 +225,7 @@ completed cleanup evidence.
 ### Live firmware checks
 
 The final maintained-image firmware matrix is incomplete. Completed initial
-TPM boots on M6g, M7g, and M8g do not complete their remaining firmware cases.
+TPM boots on all four families do not complete their remaining firmware cases.
 
 The maintained-image no-TPM cases passed on M6g, M7g, and M8g. Independent
 review replayed all 14 host checks and verified all six console checks per
@@ -286,12 +281,32 @@ snapshots were deleted, and exact absence checks passed. The original
 records supersede that historical retention state. No publication snapshot
 was deleted. All processes for this case and its cleanup were drained.
 
-At the 07:12 UTC cutoff, the western vendor-certificate revocation case had
-entered its original prelaunch checks at 07:04:46 UTC and had no result.
-The matched Linux 6.1 and 6.12 cases remain pending.
-All eleven eastern live firmware cases remain pending. Eastern C6
-preparation passed offline review using the same published AMIs and complete
-matched OS and DATA images. Preparation does not establish live qualification.
+The western vendor-certificate revocation case passed on M6g, M7g, and M8g.
+Each family passed all five original console predicates for Secure Boot,
+the intended authentication failure, and no kernel handoff or Linux banner
+within the original observation window. Exact cleanup confirmed three
+terminated instances, six absent EBS volumes, and three absent network
+interfaces. The original process exited 0 and was drained.
+
+The western matched Linux 6.1 cases booted Linux 6.1.190 on M6g, M7g, and M8g
+with `SecureBoot=1`, `SetupMode=0`, and a present TPM. All seven console
+checks and 13 host checks passed per family. Filesystem collection then
+failed with exit code 127 before its first section. The collector tried to
+run a shell script through the host's restricted `brush` command dispatcher.
+All three original results remain UNKNOWN, and their instances remain
+retained for collection and exact cleanup.
+
+The revised collector interprets the script in the control container and
+calls host utilities directly. Offline collector and recovery integration
+checks passed, including the repeated cleanup interruption regression.
+Recovery had started on the original M6g instance at the cutoff, with no
+live recovery PASS. The western Linux 6.12 cases had not started.
+
+All eleven eastern live firmware cases remain pending. The eastern runner
+accepted the D6 Construct and initial measured-boot evidence, but live
+execution remains held until western work drains. Eastern preparation uses
+the same published AMIs and complete matched OS and DATA images.
+Preparation and admission do not establish live qualification.
 
 Static private firmware publications and the consolidated publication
 inventory are complete for `us-west-2` and `us-east-1`. The inventory
