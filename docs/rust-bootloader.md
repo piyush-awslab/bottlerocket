@@ -37,6 +37,7 @@ The feature requires Secure Boot and the standard unencrypted image layout.
 It rejects UKI, EIF, standalone, and encrypted image combinations.
 Default variants and published dependency pins remain unchanged.
 Merging the ARM loader package requires a coordinated SDK release.
+These private Rust 1.98 tests do not establish SDK release readiness.
 
 ## Historical coverage
 
@@ -68,7 +69,7 @@ The planned cases still need their own passing results.
 
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 12:27 UTC.
+This draft records results available on December 4, 2026 at 13:26 UTC.
 Full ARM qualification is incomplete. The maintained image has completed
 all four Construct cases and initial measured-boot checks on M6g, M7g,
 M8g, and G5g. The G5g D6 matrix passed. D3 and D5 remain FAIL.
@@ -76,15 +77,15 @@ Live no-TPM, all four kernel and configuration authentication refusal cases,
 missing bootconfig, retry fallback, and vendor-certificate revocation passed
 on M6g, M7g, and M8g. Their matched Linux 6.1 continuation checks also
 passed after filesystem collection resumed on the retained instances.
-Linux 6.12 boot and host checks passed on all three western families.
-M7g passed the filesystem checks. M6g and M8g failed only the required
-growfs journal witness. A fresh M6g diagnostic reproduced a collection
-defect and measured a filesystem that fills its DATA partition.
-Corrected filesystem qualification and all eleven eastern live firmware
-cases remain pending.
+Fresh matched Linux 6.12 cases passed all console, host, and filesystem
+checks on all three western families. The earlier mixed Linux 6.12 attempt
+and the original diagnostic failure remain recorded separately.
+All eleven western live firmware cases have settled outcomes, including
+the original wrong-enrollment UNKNOWN verdicts and separate paired inference.
+All eleven eastern live firmware cases remain incomplete at this cutoff.
 
-A separate remote inspection for this refresh confirmed that all five pull
-requests remain open drafts. It does not establish passing CI.
+The retained remote inspection at 12:28 UTC confirmed that all five pull
+requests were open drafts. It does not establish passing CI.
 
 ### Maintained compiler and image
 
@@ -310,8 +311,8 @@ recorded. Exact cleanup confirmed three terminated instances, six absent
 EBS volumes, and three absent network interfaces. All recovery processes
 were drained.
 
-The western Linux 6.12 cases completed at 12:17 UTC. All three families
-passed seven console checks and 13 host checks with Secure Boot and TPM.
+The earlier western Linux 6.12 attempt completed at 12:17 UTC. All three
+families passed seven console checks and 13 host checks with Secure Boot and TPM.
 M7g passed all 18 filesystem checks. M6g and M8g failed only
 `filesystem_resized` because their captured unit journals lacked the
 required growfs success message. Those original FAIL verdicts remain
@@ -326,14 +327,28 @@ excluded it. On the same boot, `xfs_info` and read-only superblock inspection
 agreed on 5,242,368 blocks of 4,096 bytes. Their 21,472,739,328 bytes exactly
 matched the DATA partition capacity. All seven console and 13 host checks
 passed. This diagnosis does not retroactively supply geometry for the
-terminated instances. A distinct collector revision and fresh qualification
-evidence remain pending.
+terminated instances. The original diagnostic FAIL remains recorded.
+Revised collection passed all 18 filesystem checks on that same diagnostic
+boot. Exact cleanup completed separately. The diagnostic result does not
+count as a fresh qualification case.
 
-All eleven eastern live firmware cases remain pending. The eastern runner
-accepted the D6 Construct and initial measured-boot evidence, but live
-execution remains held until western work drains. Eastern preparation uses
-the same published AMIs and complete matched OS and DATA images.
-Preparation and admission do not establish live qualification.
+Fresh western matched Linux 6.12 cases passed on M6g, M7g, and M8g at
+13:24 UTC. Each family passed all seven console, 13 host, and 18 filesystem
+checks with `SecureBoot=1`, `SetupMode=0`, and a present TPM. The checks
+bind kernel modules, XFS compatibility, and the mounted DATA volume's
+preparation and resize state to the same boot. Exact cleanup confirmed
+three terminated instances, six absent EBS volumes, and three absent network
+interfaces. The original process exited 0 and was drained.
+
+The collector and integration test suites exited 0. Their outer wrapper
+exited 1 and remains a separate failed process record.
+
+All eleven eastern live firmware cases remain incomplete at this cutoff.
+The eastern runner accepted the D6 Construct and initial measured-boot
+evidence. The first no-TPM execution started, but this refresh includes no
+completed eastern live firmware verdict. Eastern preparation uses the same
+published AMIs and complete matched OS and DATA images. Preparation and
+admission do not establish live qualification.
 
 Static private firmware publications and the consolidated publication
 inventory are complete for `us-west-2` and `us-east-1`. The inventory
@@ -343,7 +358,7 @@ Earlier no-TPM attempts booted but failed during evidence collection because
 a host command was unavailable. Those attempts remain UNKNOWN. Earlier
 wrong-enrollment UNKNOWN verdicts also remain unchanged.
 
-The final firmware results and runtime evidence index remain pending.
+The final eastern firmware results and runtime evidence index remain pending.
 Local QEMU results and historical images do not supply those results.
 
 ### Historical experimental images
