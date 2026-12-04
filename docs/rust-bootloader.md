@@ -68,15 +68,16 @@ The planned cases still need their own passing results.
 
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 08:42 UTC.
+This draft records results available on December 4, 2026 at 09:48 UTC.
 Full ARM qualification is incomplete. The maintained image has completed
 all four Construct cases and initial measured-boot checks on M6g, M7g,
 M8g, and G5g. The G5g D6 matrix passed. D3 and D5 remain FAIL.
 Live no-TPM, all four kernel and configuration authentication refusal cases,
 missing bootconfig, retry fallback, and vendor-certificate revocation passed
-on M6g, M7g, and M8g. Their matched Linux 6.1 cases remain UNKNOWN after a
-filesystem collection failure. Recovery, Linux 6.12, and all eleven eastern
-live firmware cases remain incomplete.
+on M6g, M7g, and M8g. Their matched Linux 6.1 continuation checks also
+passed after filesystem collection resumed on the retained instances.
+Linux 6.12 is running without a completed result. All eleven eastern
+live firmware cases remain pending.
 
 A separate remote inspection for this refresh confirmed that all five pull
 requests remain open drafts. It does not establish passing CI.
@@ -288,19 +289,25 @@ within the original observation window. Exact cleanup confirmed three
 terminated instances, six absent EBS volumes, and three absent network
 interfaces. The original process exited 0 and was drained.
 
-The western matched Linux 6.1 cases booted Linux 6.1.190 on M6g, M7g, and M8g
-with `SecureBoot=1`, `SetupMode=0`, and a present TPM. All seven console
-checks and 13 host checks passed per family. Filesystem collection then
-failed with exit code 127 before its first section. The collector tried to
-run a shell script through the host's restricted `brush` command dispatcher.
-All three original results remain UNKNOWN, and their instances remain
-retained for collection and exact cleanup.
+The western matched Linux 6.1 cases passed on M6g, M7g, and M8g. Each
+family booted Linux 6.1.190 with `SecureBoot=1`, `SetupMode=0`, and a
+present TPM. All seven console checks, 13 host checks, and 18 filesystem
+checks passed per family. The filesystem checks bind the kernel modules,
+XFS feature profile, mounted DATA volume, and preparation and resize
+state to the same boot.
 
+The original filesystem collection failed with exit code 127 because it
+ran a shell script through the host's restricted `brush` command dispatcher.
 The revised collector interprets the script in the control container and
-calls host utilities directly. Offline collector and recovery integration
-checks passed, including the repeated cleanup interruption regression.
-Recovery had started on the original M6g instance at the cutoff, with no
-live recovery PASS. The western Linux 6.12 cases had not started.
+calls host utilities directly. Collection completed on the same three
+instances with their original boot identities, without another launch or
+reboot. The original UNKNOWN verdicts and failed collection attempts remain
+recorded. Exact cleanup confirmed three terminated instances, six absent
+EBS volumes, and three absent network interfaces. All recovery processes
+were drained.
+
+The western Linux 6.12 cases started at 09:48 UTC and have no completed
+result at this cutoff.
 
 All eleven eastern live firmware cases remain pending. The eastern runner
 accepted the D6 Construct and initial measured-boot evidence, but live
