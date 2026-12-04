@@ -62,11 +62,16 @@ loader passes the same tests.
 
 ## Qualification status
 
-This draft records results available on December 4, 2026 at 02:25 UTC.
+This draft records results available on December 4, 2026 at 04:30 UTC.
 Full ARM qualification is incomplete. The maintained image has completed
 all four Construct cases and initial measured-boot checks on M6g, M7g, and
-M8g. G5g has completed one Construct case. Live no-TPM cases passed on M6g
-and M7g. The remaining G5g and live firmware checks are incomplete.
+M8g. The G5g D3 matrix failed in its shutdown observer despite passing guest
+checks. Its fresh D5 rerun remains in the first case. Live no-TPM and
+modified-kernel refusal cases passed on M6g, M7g, and M8g. The remaining
+G5g and live firmware checks are incomplete.
+
+The five pull requests were recorded as open drafts in the 02:25 UTC
+snapshot. This status refresh includes no new remote PR inspection.
 
 ### Maintained compiler and image
 
@@ -115,7 +120,6 @@ transition gates.
 | M6g | 4 | 16 | 22 | 725 | 14 PCR replays and 12 predictions passed |
 | M7g | 4 | 16 | 22 | 726 | 14 PCR replays and 12 predictions passed |
 | M8g | 4 | 16 | 22 | 725 | 14 PCR replays and 12 predictions passed |
-| G5g | 1 of 4 | 4 | 6 | 189 | Pending |
 
 The completed M6g, M7g, and M8g cases cover installed GRUB consuming the
 new payload, Rust booting both releases, rollback, automatic ROOT and BOOT
@@ -139,17 +143,35 @@ terminated instances, eight absent EBS volumes, four absent network
 interfaces, and removed run grants. Private test AMIs and snapshots remain
 retained separately.
 
-G5g completed `rust-update` on `g5g.2xlarge` in `us-east-1a`. All four
-original gates passed across six boots and 189 observations. The observations
-contain 141 PASS, 43 INFO, and five reboot transport ERROR results. Subsequent
-boot identities and transition checks passed. Exact cleanup confirmed the
-instance terminated, both EBS volumes and its network interface absent, and
-the run grant removed.
+The maintained-image G5g attempt D3 ran all four guest cases on
+`g5g.2xlarge` in `us-east-1a`. All 16 original identity, validation,
+judgment, and transition gates passed across 22 distinct boots and
+725 observations. Those observations contain 549 PASS, 158 INFO, and
+18 reboot transport ERROR results.
 
-At this cutoff, G5g `grub-update` remains in progress. Its ROOT and BOOT
-corruption cases and initial measured-boot verification remain pending.
-Earlier western and eastern attempts retain their original UNKNOWN verdicts
-and failure records. Those attempts do not count as passing cases.
+The original D3 matrix remains FAIL. During the fourth case,
+`rust-corrupt-boot`, the observer required `SubnetId` after EC2 reported
+`shutting-down` and removed the instance's network fields. The observer,
+case wrapper, and native process returned 1. Passing guest checks do not
+change that original failure into a qualification pass. Independent review
+confirmed exact cleanup of all four terminated instances, eight absent
+EBS volumes, four absent network interfaces, and four removed run grants.
+No D3 measured-boot verification is claimed.
+
+A one-predicate observer fix passed 57 offline checks, including reproduction
+of the original failure and root replay. The fresh D5 rerun started at
+04:01 UTC. By the 04:30 UTC cutoff, its first `rust-update` case had reached
+userspace on the initial packaged boot, configured boot, first downgrade,
+rollback, and second downgrade. The 04:07 UTC console recorded
+`SecureBoot=1`, kernel measurement, `StartImage`, Bottlerocket 1.70.1, and
+multi-user startup. The original SSM checks recorded userspace on those boots.
+
+The first D5 case has no terminal verdict at this cutoff. The complete D5
+matrix and initial measured-boot verification remain pending. Console
+measurement markers do not establish PCR replay or prediction verification.
+The observer failure is separate from the unproved Rust 1.99 failure
+mechanism. Earlier western and eastern attempts retain their original
+UNKNOWN verdicts and failure records.
 
 ### Native ARM build checks
 
@@ -171,31 +193,52 @@ completed cleanup evidence.
 
 The final maintained-image firmware matrix is incomplete. Completed initial
 TPM boots on M6g, M7g, and M8g do not complete their remaining firmware cases.
-The maintained-image no-TPM cases passed on M6g and M7g. Independent review
-replayed all 14 host checks and verified all six console checks per family.
-Exact cleanup confirmed both instances terminated and all four EBS volumes
-and two network interfaces absent.
 
-Their first invocation stopped before observation while AWS reported pending
-instances without complete volume mappings. Those original UNKNOWN results
-remain recorded. Continuation on the same instances completed the original
-no-TPM checks. M8g no-TPM remains in progress after a local preparation
-failure before any instance launch. No M8g no-TPM pass is included here.
-The remaining live firmware cases are pending.
+The maintained-image no-TPM cases passed on M6g, M7g, and M8g. Independent
+review replayed all 14 host checks and verified all six console checks per
+family. Exact cleanup confirmed all three instances terminated and all six
+EBS volumes and three network interfaces absent.
 
-Static private firmware publications are complete in `us-west-2` and
-`us-east-1`. Publication does not establish a live firmware result.
+The first M6g and M7g invocation stopped before observation while AWS
+reported pending instances without complete volume mappings. Those original
+UNKNOWN results remain recorded. Continuation on the same instances,
+without an extra launch, completed the original no-TPM checks. M8g first
+failed local preparation before any instance launch, then passed its new
+run. That preparation failure remains recorded.
 
+The maintained `wrong-db` cases on M6g, M7g, and M8g completed their original
+900-second observation windows and remain UNKNOWN. Exact instance, volume,
+and network-interface cleanup is complete. A separate paired evaluation
+passed for all three families as an inference that changed firmware trust
+refused the identical bootable image. This inference concerns changed PK,
+KEK, and `db` enrollment. It does not isolate `db`, directly observe the
+negative guest's volatile `SecureBoot` or `SetupMode`, or establish equality
+of complete firmware variable stores. The paired results do not replace the
+original UNKNOWN verdicts.
+
+The `kernel-bytes` refusal case passed on M6g, M7g, and M8g. Nine original
+console captures satisfy all five predicates for each family. They record
+Secure Boot and the intended kernel authentication failure, with no
+`StartImage` or Linux banner within the original observation window.
+Exact cleanup confirmed all three instances terminated and all six
+EBS volumes and three network interfaces absent.
+The original native process exited 0 and was drained.
+
+At the 04:30 UTC cutoff, the western `kernel-unsigned` command remains in
+its original prelaunch checks. Other western firmware cases remain pending.
+No eastern live firmware case has run. Eastern preparation for D5 passed
+its offline review, which does not establish live qualification.
+
+Static private firmware publications and the consolidated publication
+inventory are complete for `us-west-2` and `us-east-1`. The inventory
+records retained static publication evidence. It does not establish a live
+firmware result or current provider state.
 Earlier no-TPM attempts booted but failed during evidence collection because
 a host command was unavailable. Those attempts remain UNKNOWN. Earlier
-wrong-enrollment UNKNOWN verdicts also remain unchanged. A paired refusal
-inference concerns changed PK, KEK, and `db` enrollment. It does not isolate
-`db`, capture the negative guest's Secure Boot state, or establish equality
-of complete firmware variable stores.
+wrong-enrollment UNKNOWN verdicts also remain unchanged.
 
-The final firmware results, consolidated publication inventory, and evidence
-index remain pending. Local QEMU results and historical images do not supply
-those results.
+The final firmware results and runtime evidence index remain pending.
+Local QEMU results and historical images do not supply those results.
 
 ### Historical experimental images
 
