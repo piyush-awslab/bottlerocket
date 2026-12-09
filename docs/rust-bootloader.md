@@ -37,7 +37,8 @@ The feature requires Secure Boot and the standard unencrypted image layout.
 It rejects UKI, EIF, standalone, and encrypted image combinations.
 Default variants and published dependency pins remain unchanged.
 Merging the ARM loader package requires a coordinated SDK release.
-These private Rust 1.98 tests do not establish SDK release readiness.
+The historical private Rust 1.98 tests do not establish SDK release readiness.
+Current source uses the normal SDK compiler on both architectures.
 
 ## Historical coverage
 
@@ -69,7 +70,115 @@ The execution results below preserve each original verdict.
 
 ## Qualification status
 
-This draft records reviewed evidence through December 4, 2026 at 17:08 UTC.
+The current source and package results below were reviewed on December 9,
+2026 at 04:28 UTC. Complete normal-SDK kit and image builds, native ARM host
+qualification, and the final runtime matrix are still in progress.
+All five pull requests remain drafts; no passing remote CI is claimed.
+
+### Normal compiler and certificate ownership
+
+Kernel-kit commit `b768707981a5f1ccb501dfea671e17aef1a8853f` makes the
+certificate chain borrow its signer and vendor certificates. Signature and
+revocation checks finish while the certificate owners remain in scope.
+The private chain no longer clones the signer or returns owned certificates
+through the verification result. The public verified-kernel interface and
+policy outcomes remain unchanged.
+
+SDK commit `68db9a708e0abc0dec77ec479de475d0baf6790d` removes the separate
+Rust 1.98 installation. Both loader RPMs use the normal Rust 1.99.1 SDK
+compiler, UEFI target libraries, and `rust-lld`. Normal Rust bootstrap
+archives remain intact. The SDK source tree equals the earlier normal-UEFI
+SDK tree at `302118e20458c9b4d7e7352ed818a692b3f9bfa0`.
+
+The ownership change booted on a live M6g instance using the complete
+official upstream Rust 1.99.1 compiler distribution. This controlled
+experiment changed only the EFI loader on the original disk. SSM became
+Online, the runtime ESP and kernel hashes matched the frozen inputs, and
+the guest reported SecureBoot=1, SetupMode=0, and integrity lockdown.
+The original source and the boxed-CMS candidate failed the same observation
+contract. The successful instance, both EBS volumes, and its network
+interface have been removed; the private AMI and snapshots are retained.
+
+This result establishes a successful source-level ownership change on that
+firmware. It does not establish the exact earlier fault instruction,
+usable firmware stack capacity, or a complete normal-SDK image result.
+The retained console reached Bottlerocket userspace. Its kubelet failure
+was separately traced to a missing cluster endpoint in the isolated test's
+kubeconfig; no Kubernetes node-join result is claimed.
+
+On the x86 build host, `make sdk` and `make test-uefi` passed. Loader
+formatting, 46 production tests, host and both firmware-target Clippy
+checks, both release builds, and the retained dependency-policy check
+passed. Baseline and candidate probes each passed 56 tests and produced
+identical outcomes for all 17,019 policy inputs. The exact outcome TSV has
+SHA256 `db1493198f878dc43aa792352ab6593c7fdc960f904744e7f24472552d961c1f`.
+
+Both normal-SDK loader RPMs then passed their ordinary package wrappers.
+Each build observed 25 rustc processes and bound Cargo, rustc, rustdoc,
+loaded compiler and LLVM libraries, and actual child linker execution to
+the tested SDK. The resulting artifacts are:
+
+| Architecture | Loader RPM SHA256 | Extracted EFI SHA256 |
+| --- | --- | --- |
+| AArch64 | `8311b8383f736d4c2399214e9e1bf6dc229c1c6f27b8c4a504d569ca40667976` | `93003f40781a97094f64c5c30a7d9639e3bb0d5f08ddbce895844d6f9ace3529` |
+| x86_64 | `0a9f69184b4bc739d44d9de2baaaf5d629b05925bdc020cb83e11e08380b2235` | `b015fa9a092362418bedbfee36197f972b6e86cc9071eecfbd83f69eba719c39` |
+
+The first ARM package observer rejected the imported SDK's changed Docker
+manifest ID. Inspection proved that the import preserved the exact
+configuration and ordered compressed-layer bytes. Fresh observed builds
+passed after the observer verified that equivalence. The initial rejection
+remains a failed attempt. The packaged EFI files above have not inherited
+the separate upstream-compiler M6g boot result.
+
+The cold native ARM SDK build and final Twoliter build are running on a new
+ARM host. The first SDK attempt failed because a root-private checkout
+copied mode-0700 helpers into a container running as an unprivileged
+builder. A fresh checkout uses normal public-source modes, checked before
+the build, while private evidence remains private. The corrected run passed
+that boundary and continues through the ordinary SDK build. No SDK source
+change was required for that runner failure.
+
+### Build-tool and shutdown fixes
+
+Twoliter head `445158fc9280241ae6d660cadbf8fbfcebbdf782` includes runtime
+manifest selection for OCI indexes containing attestations, a separate
+Pipesys worker process with explicit readiness, dependency-policy fixes,
+and verified HTTPS readiness for the registry fixture.
+
+The final ordinary `make build` passed formatting, Clippy, dependency
+license/bans/source checks, attribution, release compilation, 711 release
+tests, and all 20 integration tests. The release run reported 56 ignored
+tests. A separate full dependency-policy check, including advisories,
+passed against the retained advisory snapshot without new exceptions.
+
+The final CLI passed actual registry update and fetch operations with both
+descriptor orders, selecting the same runtime manifest and verifying all
+142 extracted entries. The baseline CLI failed on the attestation entry.
+The installed Pipesys CLI passed its process and descriptor lifecycle
+checks. The installed PCR tool reproduced the retained ARM and x86 disk
+predictions exactly; these comparisons add no live TPM measurement.
+
+The previous full build's TLS failure is retained. A delayed registry
+reproduced the old fixture's connection reset. The corrected fixture waits
+for a verified HTTPS response and has eleven focused controls covering
+readiness, rejection, deadlines, diagnostics, and exact container cleanup.
+The original incidental reset mechanism remains unobserved.
+
+Core-kit commit `72c1a53e4e6345eeb21415547080761954b5b806` executes mdadm's
+shutdown cleanup directly. Native ARM and x86 shutdown checks passed, as
+did all four affected upgrade/downgrade and corrupt-root reruns on their
+bound earlier artifacts. Those reruns preserve their actual image
+identities and do not qualify the new normal-SDK images.
+
+[Construct PR #44](https://github.com/piyush-awslab/bottlerocket-construct/pull/44)
+retains update-repository response headers and bodies. Real HTTP 200 and
+403 controls and the four live reruns passed. The discarded historical
+403 response cannot be recovered, so its original cause remains unproved.
+
+## Historical maintained-image results
+
+The following maintained-image results were reviewed through December 4,
+2026 at 17:08 UTC and belong to the earlier Rust 1.98 artifacts.
 The selected maintained-image runtime executions are complete on M6g, M7g,
 M8g, and G5g. All eleven firmware cases per family have reviewed outcomes
 and exact cleanup evidence. The original wrong-enrollment verdicts remain
@@ -88,12 +197,12 @@ requests were open drafts. It does not establish passing CI.
 
 ### Maintained compiler and image
 
-The SDK installs the complete official Rust 1.98.0 compiler distribution
+The earlier SDK installed the complete official Rust 1.98.0 distribution
 with its matching LLVM and AArch64 UEFI standard library under
 `/usr/libexec/rust-uefi`.
-The loader package selects that compiler only when `_cross_arch` is
-`aarch64`. The x86 loader and ordinary packages use the SDK compiler.
-The current compiler selection is in kernel-kit commit
+The loader package selected that compiler only when `_cross_arch` was
+`aarch64`. The x86 loader and ordinary packages used the SDK compiler.
+That historical compiler selection is in kernel-kit commit
 `1061ab399b31b1fcce41380cc08ce10a2831eece` and SDK commit
 `d387777ce218f8b8da13ec7a2f21c78f7e32796d`.
 
