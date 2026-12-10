@@ -1,0 +1,2453 @@
+{
+  "schema_version": 2,
+  "document_mode": "reference",
+  "state": "QUALIFICATION_SNAPSHOT",
+  "coverage_cutoff": "2026-12-10T00:14:51.929063+00:00",
+  "captured_at": "2026-12-10T00:15:22.969524+00:00",
+  "purpose": "Index later native ARM qualification of a minimal Rust UEFI loader for fresh Bottlerocket images while preserving Secure Boot, settings.boot, bootconfig, and A/B updates.",
+  "evidence_conventions": {
+    "metadata-bound": "This writer read and hashed the named JSON or text record. Artifact digests are copied from that record; payloads were not read or rehashed.",
+    "root-accepted-runtime": "The named root review accepted the original case predicates and exact cleanup. This writer indexed that acceptance and did not replay runtime tests.",
+    "directly_replayed_by_this_writer": [],
+    "public_availability": "This appendix and index summarize retained metadata. Relative record names identify retained local evidence, not publicly downloadable attachments. Raw receipts remain local.",
+    "relative_names": "Record names are relative to the retained qualification archive. native-build/ denotes the native build root within that archive."
+  },
+  "snapshot_inputs": {
+    "closure": {
+      "name": "closure-status.json",
+      "sha256": "6338d9867f18515fbc8002364fc04cae8c2f47ba7f3bb70a24f2b91a858443ba"
+    },
+    "pipeline": {
+      "name": "native-current-pipeline.json",
+      "sha256": "07bcfc0e5034411992f4c521dd08a41dfee3ee77f6baa76a05c6ce6de641ebb4"
+    },
+    "prior_public_review": {
+      "name": "native-arm-final-reviewability-1/report.md",
+      "sha256": "c89004c35e9506e8671e987dbc8a9af7ba3cbafa58166bbe08d50337ecd84d76"
+    },
+    "generator": {
+      "name": "native-arm-public-qualification-final-1/prepare-index.py",
+      "sha256": "beed6ad42c120adfc69036d4a016d86dd21505e4bc829dfbe9c735171093a004"
+    },
+    "template": {
+      "name": "native-arm-public-qualification-final-1/appendix-template.md",
+      "sha256": "566da966a6740579ddb6a4eb97b6d0277d4230fe2cf71784e63efbc27826fba4"
+    },
+    "schema": {
+      "name": "native-arm-public-qualification-final-1/evidence-index.schema.json",
+      "sha256": "1dc5e65e64f1da27278a1887c6e9a8154ebbe984a58acabb2d0bc102cdfab358"
+    },
+    "final_capture_authorization": {
+      "name": "native-arm-public-qualification-final-root-authorization-1/authorization.json",
+      "sha256": "3bf9799aabeb37c1e9e21ff639ec666caeca0a805dc40bf88027f71372968b52"
+    },
+    "current_document_bytes": {
+      "name": "worktrees/bottlerocket-qualification-docs-2/docs/rust-bootloader.md",
+      "sha256": "49bf25674ac6cde28b36df5d0dbf93c0c5cd14d4d8fd4782e00b04e80aa33464"
+    },
+    "committed_document": {
+      "commit": "e92d68204abdf71ebea0945ffe09b1821b3ea415",
+      "repository_path": "docs/rust-bootloader.md",
+      "snapshot_cutoff": "2026-12-09T09:15:00Z",
+      "record": {
+        "name": "native-arm-final-reviewability-1/capture/committed/bottlerocket/docs/rust-bootloader.md",
+        "sha256": "87a2fcb275b56277730c3f942718f6957819238deecfc07dc1f8b4ecfbd2a407"
+      },
+      "disposition": "valid historical snapshot"
+    }
+  },
+  "measured_behavior": {
+    "construct": {
+      "accepted_cases": 16,
+      "distinct_instances": 16,
+      "distinct_passed_boots": 88,
+      "root_review": {
+        "name": "native-arm-construct-complete-root-review-1/review.json",
+        "sha256": "170863a73090dcc9b6c1ba8066e42e23941b410267eaec45d11544e53a18f89f"
+      },
+      "coverage": "identity, validate, recorded judgement verification, transitions, and exact cleanup of selected successful attempts",
+      "families": [
+        {
+          "family": "m6g",
+          "cases": [
+            {
+              "case": "rust-update",
+              "run": "brtest-rustupdate-rust-update-m6gnormal1",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-update-m6gnormal1-identity-20261209T132006366429Z.result.json",
+                  "sha256": "23170f0154fe5ae3514b6bccd3f2c54df6d628f1184a300377397318dd384c7c"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-update-m6gnormal1-validate-20261209T132308453782Z.result.json",
+                  "sha256": "e7206ee89b9ff91299e5683bc96c041d475a408be2e2d5943e14c1a1f0bcf2ee"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-update-m6gnormal1-judge-20261209T132438208098Z.result.json",
+                  "sha256": "9fd670214423b55d62b01f72120f0d0266c4dde79eb8556f0a6fcd179bf881cc"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-update-m6gnormal1-transitions-20261209T132607538526Z.result.json",
+                  "sha256": "3eb698feddafdd43261653acebe4578487b1528c138d29d0a8438a553459551f"
+                }
+              }
+            },
+            {
+              "case": "grub-update",
+              "run": "brtest-rustupdate-grub-update-m6gnormal1",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-grub-update-m6gnormal1-identity-20261209T141025385034Z.result.json",
+                  "sha256": "9b88e7c401d7b884d7de1494b7caac74f4f0efdc5531fbbb5fcecd8632175b83"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-grub-update-m6gnormal1-validate-20261209T141345101415Z.result.json",
+                  "sha256": "35a36917e653f50b5253f32d8b5069bf1d091be85445c9c0b9cb11105a6c3811"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-grub-update-m6gnormal1-judge-20261209T141516760624Z.result.json",
+                  "sha256": "c702a5d4cb80487f31e6420fbb99e23cdc83b0f4ef0b866673021d44d156c869"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-grub-update-m6gnormal1-transitions-20261209T141646827821Z.result.json",
+                  "sha256": "a84ff1d8e789a67711ad47c37ec77491edc1994776221afa8a3006c5a9827edd"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-root",
+              "run": "brtest-rustupdate-rust-corrupt-root-m6gnormal1",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m6gnormal1-identity-20261209T145426608470Z.result.json",
+                  "sha256": "0d62b67aac91fe260732396843735c03cb6218c3678685214e7806c5e218d9d9"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m6gnormal1-validate-20261209T145728542251Z.result.json",
+                  "sha256": "88ad729b36c99f3d8f232e1d2c634695f501703ce484ce4a12aa662f8c3016b5"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m6gnormal1-judge-20261209T145857888355Z.result.json",
+                  "sha256": "5098c88a5c148fdb01c8ae97f43297275c12e32e413d3c17f10c253cdece7416"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m6gnormal1-transitions-20261209T150027201845Z.result.json",
+                  "sha256": "3dfd1d35859d3d63924ffddeb985161e7fd2c4b4d16129c1e26ae4525bb98ad8"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-boot",
+              "run": "brtest-rustupdate-rust-corrupt-boot-m6gnormal1",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m6gnormal1-identity-20261209T153723514321Z.result.json",
+                  "sha256": "eeecf004a0d3cee6b8b589d584c5c1c64a4579afef50bae4c193f79230b4a52b"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m6gnormal1-validate-20261209T154023939025Z.result.json",
+                  "sha256": "3aea30249ec80e9f58bf961a8ce573e3ca31dc1fd02cb6aaf38c6b093c11e6f8"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m6gnormal1-judge-20261209T154155162023Z.result.json",
+                  "sha256": "c5ad7890a127cb6e6717734b6c3617fdb3d5f4e73ce1e0e6bfba6f52c407cc22"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m6g/m6gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m6gnormal1-transitions-20261209T154324676548Z.result.json",
+                  "sha256": "27e20edf16c5cc509cd3c8bf3b7e3945b2d0c2e503b995f917a89f14a6f39276"
+                }
+              }
+            }
+          ],
+          "distinct_passed_boots": 22,
+          "accepted_review": {
+            "name": "native-arm-construct-complete-root-review-1/review.json",
+            "sha256": "170863a73090dcc9b6c1ba8066e42e23941b410267eaec45d11544e53a18f89f"
+          },
+          "artifact_set": [
+            "aarch64-grub-source",
+            "aarch64-rust-target"
+          ]
+        },
+        {
+          "family": "m7g",
+          "cases": [
+            {
+              "case": "rust-update",
+              "run": "brtest-rustupdate-rust-update-m7gnormal1",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-update-m7gnormal1-identity-20261209T132002406436Z.result.json",
+                  "sha256": "ee5d0538a1a74fd21b1a38fc385627df780e4df88cb53d548eb5deb4210f2fa0"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-update-m7gnormal1-validate-20261209T132301188022Z.result.json",
+                  "sha256": "ed7d74eadc8d0c73785c4ad70de9b134822395be33f2a324ae37adda9e0eca06"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-update-m7gnormal1-judge-20261209T132430864962Z.result.json",
+                  "sha256": "7d803643d7056c436f6c74369413490c8e58642de02ef80b10040e5c8097e87e"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-update-m7gnormal1-transitions-20261209T132602197973Z.result.json",
+                  "sha256": "352252afda9cceff23592133902c339d0f6a07072b81bca2ff2af1b931d68d39"
+                }
+              }
+            },
+            {
+              "case": "grub-update",
+              "run": "brtest-rustupdate-grub-update-m7gnormal1",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-grub-update-m7gnormal1-identity-20261209T141025385031Z.result.json",
+                  "sha256": "750395ff9455db56d2494c759bdcf1f9bfdb19331070f349eaaab37480ebc2af"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-grub-update-m7gnormal1-validate-20261209T141343530078Z.result.json",
+                  "sha256": "e18a42a705279031aa51ef7d0bb1600ae554501a13a36b464b45816da8a37cf9"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-grub-update-m7gnormal1-judge-20261209T141515489001Z.result.json",
+                  "sha256": "790b48e9752f620127c391a0f661f2bf4537c3270f121ea6e1da2a2c2505ba1b"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-grub-update-m7gnormal1-transitions-20261209T141649305834Z.result.json",
+                  "sha256": "7b91481eb360c66ed5e2369c6e1915500e02d41e6761fae5a7acf40fcd0380c4"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-root",
+              "run": "brtest-rustupdate-rust-corrupt-root-m7gnormal1",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m7gnormal1-identity-20261209T145416433705Z.result.json",
+                  "sha256": "25036203545608654cf40977c227eed3032c434f32a15a63b7f840985638ae1e"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m7gnormal1-validate-20261209T145717193635Z.result.json",
+                  "sha256": "9c950ea0e6d123430483e7f6e452dfb04e029aef45808f180cc1d9e9f01df56a"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m7gnormal1-judge-20261209T145847933986Z.result.json",
+                  "sha256": "b2d080c4378e1e4dc769f259ce509213c9f5eec870dc3b683e7c0741d4e05a10"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m7gnormal1-transitions-20261209T150018913348Z.result.json",
+                  "sha256": "84e28472ca7d3a8a46cea927d9bc1508db280ad7fdac3c3eda532ec26c4fc85f"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-boot",
+              "run": "brtest-rustupdate-rust-corrupt-boot-m7gnormal1",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m7gnormal1-identity-20261209T153714055713Z.result.json",
+                  "sha256": "125a6d74d4d08f573867a3a2f84411687bd334bdec340ba9ea06982a810fc4d4"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m7gnormal1-validate-20261209T154016616351Z.result.json",
+                  "sha256": "8bbbe5f7147983a3a23756ade559521eeb6158bde82d490af429667c6653cb25"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m7gnormal1-judge-20261209T154147625020Z.result.json",
+                  "sha256": "189d26e8f9892bceadfdc14a0b9f88125a7bf65914972c964dbbbaca46e79700"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m7g/m7gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m7gnormal1-transitions-20261209T154319601414Z.result.json",
+                  "sha256": "3e1230dfb12f65b28fa885d099daf1d977db580d78a7a09f3edcd1f5287781a0"
+                }
+              }
+            }
+          ],
+          "distinct_passed_boots": 22,
+          "accepted_review": {
+            "name": "native-arm-construct-complete-root-review-1/review.json",
+            "sha256": "170863a73090dcc9b6c1ba8066e42e23941b410267eaec45d11544e53a18f89f"
+          },
+          "artifact_set": [
+            "aarch64-grub-source",
+            "aarch64-rust-target"
+          ]
+        },
+        {
+          "family": "m8g",
+          "cases": [
+            {
+              "case": "rust-update",
+              "run": "brtest-rustupdate-rust-update-m8gnormal1",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-update-m8gnormal1-identity-20261209T132048653148Z.result.json",
+                  "sha256": "0281f3da11ffff4cf58cdc528987f56d6fb6dedfc99724076ed1dbf7dc086e66"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-update-m8gnormal1-validate-20261209T132347727443Z.result.json",
+                  "sha256": "dadde26507edc0dd238e64ec8e2023837e39dfc0dd6e50a35130ccf750836516"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-update-m8gnormal1-judge-20261209T132518507702Z.result.json",
+                  "sha256": "63f968711b6a3e2f4f84969461cf8d7215ba7f07ae26595fc9816e16824b4147"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-update-m8gnormal1-transitions-20261209T132648709270Z.result.json",
+                  "sha256": "4e33029c0250d93971fc4b9dc2aa251ecab2285168568cf10f24c3c66f065337"
+                }
+              }
+            },
+            {
+              "case": "grub-update",
+              "run": "brtest-rustupdate-grub-update-m8gnormal1",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-grub-update-m8gnormal1-identity-20261209T141025385034Z.result.json",
+                  "sha256": "049bb0f5b65e9e93fa4072ba39ebe58c73783f6b9d4fe23efb33b54816615228"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-grub-update-m8gnormal1-validate-20261209T141343229318Z.result.json",
+                  "sha256": "2ea284471f90d2f15d1b1a94f276f17d5903e3bcbfad6a18c9ab675ef733795a"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-grub-update-m8gnormal1-judge-20261209T141516408196Z.result.json",
+                  "sha256": "f7899ce6ab58958b5356771cc0af6694754a78e89ff05a86f81e159354243195"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-grub-update-m8gnormal1-transitions-20261209T141648152505Z.result.json",
+                  "sha256": "0c12cb101c1ce846283661ae8a2cb67289206f358fa38e9d9cb94066114862c2"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-root",
+              "run": "brtest-rustupdate-rust-corrupt-root-m8gnormal1",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m8gnormal1-identity-20261209T145436202844Z.result.json",
+                  "sha256": "735ade963ebdb5e292cc758ff2387beebcc4e34c18f2ab5e2359b2a8fabdd645"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m8gnormal1-validate-20261209T145734902301Z.result.json",
+                  "sha256": "3bf39bc9db51e1019496ee467c810a1bb160ccfe6a6b798c4d18094520632426"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m8gnormal1-judge-20261209T145905358911Z.result.json",
+                  "sha256": "f721b3feb4486ff53fef024e24e9de703c9eb8ff5accaf6af25c666336aa13cc"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-root-m8gnormal1-transitions-20261209T150036440486Z.result.json",
+                  "sha256": "7a4163d8ed5a3d4fe150786c57426d4481211502aea637b534b0976685f82033"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-boot",
+              "run": "brtest-rustupdate-rust-corrupt-boot-m8gnormal1",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m8gnormal1-identity-20261209T153751271259Z.result.json",
+                  "sha256": "7adcd42eca715f7b85dc8aa6ceee0369eabd4e618bb3999ae3d8f049f1b460cb"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m8gnormal1-validate-20261209T154051123296Z.result.json",
+                  "sha256": "ecc94553afd7ab52fe6cdbd20cc0a4995015409d8818c0302d62fc2b2d1b081a"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m8gnormal1-judge-20261209T154220641369Z.result.json",
+                  "sha256": "db1ec4ce22286457fcef5d0f9f25040d4cf8a7b440bbeeb168499ddc8248d0dd"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/m8g/m8gnormal1/invocations/brtest-rustupdate-rust-corrupt-boot-m8gnormal1-transitions-20261209T154350507436Z.result.json",
+                  "sha256": "e24d233dbd3dde9b0f0941f150e62f4125c458b4877dc596a35408b55b63beca"
+                }
+              }
+            }
+          ],
+          "distinct_passed_boots": 22,
+          "accepted_review": {
+            "name": "native-arm-construct-complete-root-review-1/review.json",
+            "sha256": "170863a73090dcc9b6c1ba8066e42e23941b410267eaec45d11544e53a18f89f"
+          },
+          "artifact_set": [
+            "aarch64-grub-source",
+            "aarch64-rust-target"
+          ]
+        },
+        {
+          "family": "g5g",
+          "cases": [
+            {
+              "case": "rust-update",
+              "run": "brtest-rustupdate-rust-update-g5gnormal2",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-update-g5gnormal2-identity-20261209T142421395006Z.result.json",
+                  "sha256": "44713842dacb3381f2dd14bfa815fc887bdd202814903b09d32fb9f397ffc53f"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-update-g5gnormal2-validate-20261209T142726001671Z.result.json",
+                  "sha256": "a8219eff23f84ab61d98a2d542953590acc7d15ed52e0b7573a9ca2d6eb4137c"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-update-g5gnormal2-judge-20261209T142855936632Z.result.json",
+                  "sha256": "9a5e8cf145d9cf1d0389e1b27df76a16a65dc18178819da193e1d437dd765016"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-update-g5gnormal2-transitions-20261209T143026269233Z.result.json",
+                  "sha256": "288b92508304184f12a91c9efe921723cd7638688dbcad24442bcb2b772e7bfa"
+                }
+              }
+            },
+            {
+              "case": "grub-update",
+              "run": "brtest-rustupdate-grub-update-g5gnormal2",
+              "distinct_boots": 6,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-grub-update-g5gnormal2-identity-20261209T151738504956Z.result.json",
+                  "sha256": "434e706d1ce831aa4cdc5189e4cb13a4a9250b9bcb9bd723ef3234a871c2b607"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-grub-update-g5gnormal2-validate-20261209T152036605995Z.result.json",
+                  "sha256": "a6ad7f3a56e56d481ddf4b1bc7e2ba87d80331a17aed66995032d58362bd103a"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-grub-update-g5gnormal2-judge-20261209T152206044530Z.result.json",
+                  "sha256": "e3e0399463b774e6bee087782a904e0db41a3042149c249c26bbd81b06522910"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-grub-update-g5gnormal2-transitions-20261209T152335530320Z.result.json",
+                  "sha256": "5af804b89bbb9b06434f730ebe6e5b9658054d75270ba05918a753a0ecae366f"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-root",
+              "run": "brtest-rustupdate-rust-corrupt-root-g5gnormal2",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-root-g5gnormal2-identity-20261209T160726676329Z.result.json",
+                  "sha256": "50eb2bf3323a2e76eb8e5c396cd736feba35bfde98f63a9714fab294c0ed034c"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-root-g5gnormal2-validate-20261209T161024895505Z.result.json",
+                  "sha256": "3b923a5cb3439c8c7d7ef7c58eeecd9a66440cf325cea7a36937c4e5c3c42b00"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-root-g5gnormal2-judge-20261209T161154277274Z.result.json",
+                  "sha256": "95d22f9031afd07f4876a9c807da773306a8434037fd9ab9c52218ae4f69d9f0"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-root-g5gnormal2-transitions-20261209T161323668623Z.result.json",
+                  "sha256": "06b62721f627df90e86da05cf8e499ce262b6503458d121742000b018b3bb487"
+                }
+              }
+            },
+            {
+              "case": "rust-corrupt-boot",
+              "run": "brtest-rustupdate-rust-corrupt-boot-g5gnormal2",
+              "distinct_boots": 5,
+              "accepted_gate_records": {
+                "identity": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-boot-g5gnormal2-identity-20261209T165725418693Z.result.json",
+                  "sha256": "6145d7137907b0881bfa95533220a5f5010827a7336bf1bb413ebd6cd4c55ffc"
+                },
+                "validate": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-boot-g5gnormal2-validate-20261209T170023866337Z.result.json",
+                  "sha256": "01ee524e283582384da1d43e0e33790bc5e6c799d9970cebd8e52c4148b957f8"
+                },
+                "judge": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-boot-g5gnormal2-judge-20261209T170152947839Z.result.json",
+                  "sha256": "3f8576efbbaee3461d35d117f6aa769eb24e5a38dfef7e06502df895ae78ea14"
+                },
+                "transitions": {
+                  "path": "normal-arm-construct-preparation-v2/families/g5g/g5gnormal2/invocations/brtest-rustupdate-rust-corrupt-boot-g5gnormal2-transitions-20261209T170322454301Z.result.json",
+                  "sha256": "224c827e2aedf798ab6e7eba26d52c7c9e6a66d7004394c3edb45ee5cb02cb35"
+                }
+              }
+            }
+          ],
+          "distinct_passed_boots": 22,
+          "accepted_review": {
+            "name": "native-arm-construct-complete-root-review-1/review.json",
+            "sha256": "170863a73090dcc9b6c1ba8066e42e23941b410267eaec45d11544e53a18f89f"
+          },
+          "artifact_set": [
+            "aarch64-grub-source",
+            "aarch64-rust-target"
+          ]
+        }
+      ]
+    },
+    "initial_proofs": [
+      {
+        "family": "m6g",
+        "runtime_checks": 13,
+        "filesystem_checks": 18,
+        "pcr_replays": 14,
+        "image_predictions": 12,
+        "measurement_result": "PASS",
+        "accepted_review": {
+          "name": "native-arm-western-initial-proof-root-review-1/review.json",
+          "sha256": "d2e95e2f0ba242a8c2376d7418c6b68937793a36c2da1580a19e3b586ab8b4e8"
+        },
+        "artifact_image": "aarch64-rust-target",
+        "coverage": "one captured initial boot"
+      },
+      {
+        "family": "m7g",
+        "runtime_checks": 13,
+        "filesystem_checks": 18,
+        "pcr_replays": 14,
+        "image_predictions": 12,
+        "measurement_result": "PASS",
+        "accepted_review": {
+          "name": "native-arm-western-initial-proof-root-review-1/review.json",
+          "sha256": "d2e95e2f0ba242a8c2376d7418c6b68937793a36c2da1580a19e3b586ab8b4e8"
+        },
+        "artifact_image": "aarch64-rust-target",
+        "coverage": "one captured initial boot"
+      },
+      {
+        "family": "m8g",
+        "runtime_checks": 13,
+        "filesystem_checks": 18,
+        "pcr_replays": 14,
+        "image_predictions": 12,
+        "measurement_result": "PASS",
+        "accepted_review": {
+          "name": "native-arm-western-initial-proof-root-review-1/review.json",
+          "sha256": "d2e95e2f0ba242a8c2376d7418c6b68937793a36c2da1580a19e3b586ab8b4e8"
+        },
+        "artifact_image": "aarch64-rust-target",
+        "coverage": "one captured initial boot"
+      },
+      {
+        "family": "g5g",
+        "runtime_checks": 13,
+        "filesystem_checks": 18,
+        "pcr_replays": 14,
+        "image_predictions": 12,
+        "measurement_result": "PASS",
+        "accepted_review": {
+          "name": "native-arm-g5g-initial-proof-root-review-1/review.json",
+          "sha256": "60331c98d6f8105e043cf701f2e2bf7c2f5166654fe00689557a80c3c2f81b5e"
+        },
+        "artifact_image": "aarch64-rust-target",
+        "coverage": "one captured initial boot"
+      }
+    ],
+    "additional_firmware": {
+      "accepted": 40,
+      "unknown": 4,
+      "pending": 0,
+      "total": 44,
+      "definition": "11 cases across four families, excluding the four separately accepted initial packaged-TPM proofs and the x86 BIOS case",
+      "plan_record": {
+        "name": "native-arm-f7-remainder-order-1/plan.json",
+        "sha256": "f7e3b15151910f28b6bd0dc509ad2bcbb6d17e5b812b99d5fd1ab3434563e207"
+      },
+      "cases": [
+        {
+          "case": "packaged-no-tpm",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-continuation-root-review-1/review.json",
+                "sha256": "ac53c2db823242ea705c0aa0239e375288b7a3d3be7266918d0e6ed3796ffb6e"
+              },
+              "review_status": "PASS_THREE_ORIGINAL_WEST_INSTANCES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T19:08:14.352512+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/west/executor/cases/packaged-no-tpm/m6g/state.json",
+                "sha256": "eb6958cb77f25e380651656a643804664f7261ecc3c90ba3908cad3ed59dfc5a"
+              },
+              "original_case_state_sha256": "eb6958cb77f25e380651656a643804664f7261ecc3c90ba3908cad3ed59dfc5a",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-continuation-root-review-1/review.json",
+                "sha256": "ac53c2db823242ea705c0aa0239e375288b7a3d3be7266918d0e6ed3796ffb6e"
+              },
+              "review_status": "PASS_THREE_ORIGINAL_WEST_INSTANCES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T19:08:14.352512+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/west/executor/cases/packaged-no-tpm/m7g/state.json",
+                "sha256": "8c8ab37e9873db7aa7a1018213647eacff9abdab598d4d72535ddbb3535593ad"
+              },
+              "original_case_state_sha256": "8c8ab37e9873db7aa7a1018213647eacff9abdab598d4d72535ddbb3535593ad",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-continuation-root-review-1/review.json",
+                "sha256": "ac53c2db823242ea705c0aa0239e375288b7a3d3be7266918d0e6ed3796ffb6e"
+              },
+              "review_status": "PASS_THREE_ORIGINAL_WEST_INSTANCES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T19:08:14.352512+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/west/executor/cases/packaged-no-tpm/m8g/state.json",
+                "sha256": "b453fcd2f3b5ef527da328cbca2f23f785ef6645b3057152bf2e9b71561c77a5"
+              },
+              "original_case_state_sha256": "b453fcd2f3b5ef527da328cbca2f23f785ef6645b3057152bf2e9b71561c77a5",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-first-g5g-complete-root-review-1/review.json",
+                "sha256": "ed088cb7253fbfaeaab9995379803237e467095c559791e45a6bccdea05c7b5c"
+              },
+              "review_status": "PASS_FIRST_G5G_CASE_AND_EXACT_CLEANUP_REMAINING_MATRIX_RELEASED",
+              "reviewed_at": "2026-12-09T18:22:12.851630+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/east/executor/cases/packaged-no-tpm/g5g/state.json",
+                "sha256": "1145f2e30c3cac50b8a5ae843092c707af865c1f986467b150deb522a1e0697a"
+              },
+              "original_case_state_sha256": "1145f2e30c3cac50b8a5ae843092c707af865c1f986467b150deb522a1e0697a",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "kernel-bytes",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-f8-fresh-inventory-root-review-1/review.json",
+                "sha256": "117d95242a85a1d06dcb0f9e1c3331fae011f25ea0a214ec252300e6b3b1878d"
+              },
+              "review_status": "PASS_F8_FRESH_NATIVE_INVENTORY_FIX_AND_THREE_KERNEL_BYTE_CASES",
+              "reviewed_at": "2026-12-09T19:40:39.435984+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/kernel-bytes/m6g/state.json",
+                "sha256": "1982ece0c29c3b54ad6c250ea1521cfd9bcb0abf74243b33664e6bec5361b2b4"
+              },
+              "original_case_state_sha256": "1982ece0c29c3b54ad6c250ea1521cfd9bcb0abf74243b33664e6bec5361b2b4",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-f8-fresh-inventory-root-review-1/review.json",
+                "sha256": "117d95242a85a1d06dcb0f9e1c3331fae011f25ea0a214ec252300e6b3b1878d"
+              },
+              "review_status": "PASS_F8_FRESH_NATIVE_INVENTORY_FIX_AND_THREE_KERNEL_BYTE_CASES",
+              "reviewed_at": "2026-12-09T19:40:39.435984+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/kernel-bytes/m7g/state.json",
+                "sha256": "0de0e4f4ff1a188d3c24eb85ac3460373e75cd27363ee9b59ad1738c7acba03d"
+              },
+              "original_case_state_sha256": "0de0e4f4ff1a188d3c24eb85ac3460373e75cd27363ee9b59ad1738c7acba03d",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-f8-fresh-inventory-root-review-1/review.json",
+                "sha256": "117d95242a85a1d06dcb0f9e1c3331fae011f25ea0a214ec252300e6b3b1878d"
+              },
+              "review_status": "PASS_F8_FRESH_NATIVE_INVENTORY_FIX_AND_THREE_KERNEL_BYTE_CASES",
+              "reviewed_at": "2026-12-09T19:40:39.435984+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/kernel-bytes/m8g/state.json",
+                "sha256": "d1a631935881436945ecb9382ba8e36c437fb9908969673e542f06ed799c466a"
+              },
+              "original_case_state_sha256": "d1a631935881436945ecb9382ba8e36c437fb9908969673e542f06ed799c466a",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-kernel-bytes-root-review-1/review.json",
+                "sha256": "f06e8dfea58518b7675162c487f51bc4e6b2b3a762999ecba36a8f797fa319d0"
+              },
+              "review_status": "PASS_EXACT_KERNEL_DIGEST_REFUSAL_AND_CLEANUP",
+              "reviewed_at": "2026-12-09T18:48:09.091237+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-kernel-bytes-root-review-1/state.json",
+                "sha256": "c663affb6b89fc6308fff38ee2f12ecd4f3ef9ff8c89bffd25465834ae295093"
+              },
+              "original_case_state_sha256": "c663affb6b89fc6308fff38ee2f12ecd4f3ef9ff8c89bffd25465834ae295093",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "kernel-unsigned",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel-unsigned-root-review-1/review.json",
+                "sha256": "b3eb193041187d381e7362a98ee2955064a01a898384d825c1152e3b12c7b8f2"
+              },
+              "review_status": "PASS_THREE_UNSIGNED_KERNEL_REFUSALS_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:08:01.992697+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/kernel-unsigned/m6g/state.json",
+                "sha256": "a9de5edb598d367d321fa3e241da615b8c6e6d3562e97851e19323b981cf5b23"
+              },
+              "original_case_state_sha256": "a9de5edb598d367d321fa3e241da615b8c6e6d3562e97851e19323b981cf5b23",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel-unsigned-root-review-1/review.json",
+                "sha256": "b3eb193041187d381e7362a98ee2955064a01a898384d825c1152e3b12c7b8f2"
+              },
+              "review_status": "PASS_THREE_UNSIGNED_KERNEL_REFUSALS_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:08:01.992697+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/kernel-unsigned/m7g/state.json",
+                "sha256": "4c52dbb8ef04013adb32f7691d40905c79ee8ba723c179417c3b038bec89fe3d"
+              },
+              "original_case_state_sha256": "4c52dbb8ef04013adb32f7691d40905c79ee8ba723c179417c3b038bec89fe3d",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel-unsigned-root-review-1/review.json",
+                "sha256": "b3eb193041187d381e7362a98ee2955064a01a898384d825c1152e3b12c7b8f2"
+              },
+              "review_status": "PASS_THREE_UNSIGNED_KERNEL_REFUSALS_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:08:01.992697+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/kernel-unsigned/m8g/state.json",
+                "sha256": "80738b479b9a4ede4d37814f8adfe03b2d59201077fffd9aea05abda6758cc27"
+              },
+              "original_case_state_sha256": "80738b479b9a4ede4d37814f8adfe03b2d59201077fffd9aea05abda6758cc27",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-kernel-unsigned-root-review-1/review.json",
+                "sha256": "1af91526896f3f045292f90ca418338566166d5b7fcbb2549796bdebb160697a"
+              },
+              "review_status": "PASS_UNSIGNED_KERNEL_REFUSAL_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T19:07:46.519458+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-kernel-unsigned-root-review-1/state.json",
+                "sha256": "dc7d1e90f60f3dbc3f986793abde213665ed1815a93c4b482c7ea6414727f89f"
+              },
+              "original_case_state_sha256": "dc7d1e90f60f3dbc3f986793abde213665ed1815a93c4b482c7ea6414727f89f",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "config-bytes",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-config-bytes-root-review-1/review.json",
+                "sha256": "0bc260fe941ad63a17ed7aa16fa5da1f0c10d54b4911e482df25ab3c227f09aa"
+              },
+              "review_status": "PASS_THREE_MODIFIED_CONFIGURATION_REFUSALS_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:35:20.252334+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/config-bytes/m6g/state.json",
+                "sha256": "31715a5d12d52bf5f716b34e0421c5f8fddef020fd8df91c93afc464c58fbd19"
+              },
+              "original_case_state_sha256": "31715a5d12d52bf5f716b34e0421c5f8fddef020fd8df91c93afc464c58fbd19",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-config-bytes-root-review-1/review.json",
+                "sha256": "0bc260fe941ad63a17ed7aa16fa5da1f0c10d54b4911e482df25ab3c227f09aa"
+              },
+              "review_status": "PASS_THREE_MODIFIED_CONFIGURATION_REFUSALS_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:35:20.252334+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/config-bytes/m7g/state.json",
+                "sha256": "a0d5f54c739fa1e73592d4e3964c609218ada36153fd6138d256879a0685807a"
+              },
+              "original_case_state_sha256": "a0d5f54c739fa1e73592d4e3964c609218ada36153fd6138d256879a0685807a",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-config-bytes-root-review-1/review.json",
+                "sha256": "0bc260fe941ad63a17ed7aa16fa5da1f0c10d54b4911e482df25ab3c227f09aa"
+              },
+              "review_status": "PASS_THREE_MODIFIED_CONFIGURATION_REFUSALS_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:35:20.252334+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/config-bytes/m8g/state.json",
+                "sha256": "7f1ea7268f16074ececcfca793ef1a2fa63291f156cef6b39dfb5cac1f6e5096"
+              },
+              "original_case_state_sha256": "7f1ea7268f16074ececcfca793ef1a2fa63291f156cef6b39dfb5cac1f6e5096",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-config-bytes-root-review-1/review.json",
+                "sha256": "b8250efbc0572c9fa9ceb82c8ab6796880cfe878cf3db4750fb5beefe1b86535"
+              },
+              "review_status": "PASS_MODIFIED_CONFIGURATION_REFUSAL_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T19:30:28.446012+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-config-bytes-root-review-1/state.json",
+                "sha256": "8b932359647fdb96dc9dda0bb6137b6e8c5ae0316e8441fb58644cf55ffc7d36"
+              },
+              "original_case_state_sha256": "8b932359647fdb96dc9dda0bb6137b6e8c5ae0316e8441fb58644cf55ffc7d36",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "config-signature",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-config-signature-root-review-1/review.json",
+                "sha256": "b149c2deeb579264003864e31176d755e9d46482f1b6788e93f38e512bc8f331"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:02:55.678365+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/config-signature/m6g/state.json",
+                "sha256": "a2b30d83a16f83de73ec4d6eb0f652c9312f08d00a4076216e5fd0361298acbf"
+              },
+              "original_case_state_sha256": "a2b30d83a16f83de73ec4d6eb0f652c9312f08d00a4076216e5fd0361298acbf",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-config-signature-root-review-1/review.json",
+                "sha256": "b149c2deeb579264003864e31176d755e9d46482f1b6788e93f38e512bc8f331"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:02:55.678365+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/config-signature/m7g/state.json",
+                "sha256": "158931c2d37f8a804008ad4297fde88d47df508edfb352f36b99315bc95fb8d7"
+              },
+              "original_case_state_sha256": "158931c2d37f8a804008ad4297fde88d47df508edfb352f36b99315bc95fb8d7",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-config-signature-root-review-1/review.json",
+                "sha256": "b149c2deeb579264003864e31176d755e9d46482f1b6788e93f38e512bc8f331"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:02:55.678365+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/config-signature/m8g/state.json",
+                "sha256": "1d437612fad50ac2d66358dd169c8a34ceda24f78568137cd64cd475c1fdbd53"
+              },
+              "original_case_state_sha256": "1d437612fad50ac2d66358dd169c8a34ceda24f78568137cd64cd475c1fdbd53",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-config-signature-root-review-1/review.json",
+                "sha256": "21ae2442f8a66e0d76ede273a51f2a982da2065d6b4fb363d012dd12b4604e31"
+              },
+              "review_status": "PASS_DAMAGED_CONFIGURATION_SIGNATURE_REFUSAL_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T19:54:33.388029+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-config-signature-root-review-1/state.json",
+                "sha256": "642c1387622b2350919e72b01cb97037816421917bd7a4ea6aff4a6787e0194c"
+              },
+              "original_case_state_sha256": "642c1387622b2350919e72b01cb97037816421917bd7a4ea6aff4a6787e0194c",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "missing-bootconfig",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-missing-bootconfig-root-review-1/review.json",
+                "sha256": "2798b5792738d09bb930a75c40dc150dfbd2cf31e0ae7399537e9387b564888c"
+              },
+              "review_status": "PASS_OPTIONAL_BOOTCONFIG_ABSENT_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:28:24.023969+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/missing-bootconfig/m6g/state.json",
+                "sha256": "19c83f9f019346756d4b66fc5c96063e274cfec86d11b527703ecaeb91be0c8d"
+              },
+              "original_case_state_sha256": "19c83f9f019346756d4b66fc5c96063e274cfec86d11b527703ecaeb91be0c8d",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-missing-bootconfig-root-review-1/review.json",
+                "sha256": "2798b5792738d09bb930a75c40dc150dfbd2cf31e0ae7399537e9387b564888c"
+              },
+              "review_status": "PASS_OPTIONAL_BOOTCONFIG_ABSENT_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:28:24.023969+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/missing-bootconfig/m7g/state.json",
+                "sha256": "b12a49c67c40d5009b72581ae904ebf8c6030fa543b409ace03c4eda76e2f33b"
+              },
+              "original_case_state_sha256": "b12a49c67c40d5009b72581ae904ebf8c6030fa543b409ace03c4eda76e2f33b",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-missing-bootconfig-root-review-1/review.json",
+                "sha256": "2798b5792738d09bb930a75c40dc150dfbd2cf31e0ae7399537e9387b564888c"
+              },
+              "review_status": "PASS_OPTIONAL_BOOTCONFIG_ABSENT_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:28:24.023969+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/missing-bootconfig/m8g/state.json",
+                "sha256": "746e658164305e300f667aefd7371c901b2c56d4c33db8ad27bb69e95af8cfb2"
+              },
+              "original_case_state_sha256": "746e658164305e300f667aefd7371c901b2c56d4c33db8ad27bb69e95af8cfb2",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-missing-bootconfig-root-review-1/review.json",
+                "sha256": "545e9eb467d096e4f05013471b12cf1ce611aee754b08337d8e66cef3c33fa3a"
+              },
+              "review_status": "PASS_OPTIONAL_BOOTCONFIG_BOOT_RUNTIME_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T20:13:45.162971+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-missing-bootconfig-root-review-1/state.json",
+                "sha256": "111c0c4a3322aa266f6d212eb522d8456f8a15785e7f180067950b9fc6fbc44f"
+              },
+              "original_case_state_sha256": "111c0c4a3322aa266f6d212eb522d8456f8a15785e7f180067950b9fc6fbc44f",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "retry-fallback",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-retry-fallback-root-review-1/review.json",
+                "sha256": "a2c374a33c21e5799d97cfc27655983305202826ff8d25c2b5823b5ee9ecfccc"
+              },
+              "review_status": "PASS_ORIGINAL_WESTERN_RETRY_FALLBACK",
+              "reviewed_at": "2026-12-09T22:00:28.288893+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/retry-fallback/m6g/state.json",
+                "sha256": "a25c0528b632e72c68c08a01f0060d3cc092fd22d7a88cf32aaca6eaa46b3e8b"
+              },
+              "original_case_state_sha256": "a25c0528b632e72c68c08a01f0060d3cc092fd22d7a88cf32aaca6eaa46b3e8b",
+              "cleanup": "exact ordinary case cleanup accepted; temporary retry snapshot cleanup is recorded separately"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-retry-fallback-root-review-1/review.json",
+                "sha256": "a2c374a33c21e5799d97cfc27655983305202826ff8d25c2b5823b5ee9ecfccc"
+              },
+              "review_status": "PASS_ORIGINAL_WESTERN_RETRY_FALLBACK",
+              "reviewed_at": "2026-12-09T22:00:28.288893+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/retry-fallback/m7g/state.json",
+                "sha256": "ad75e048f953a557f9f9d8c9dfcf05170a97dd46e48936c4558ce6aeb0de3b6b"
+              },
+              "original_case_state_sha256": "ad75e048f953a557f9f9d8c9dfcf05170a97dd46e48936c4558ce6aeb0de3b6b",
+              "cleanup": "exact ordinary case cleanup accepted; temporary retry snapshot cleanup is recorded separately"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-retry-fallback-root-review-1/review.json",
+                "sha256": "a2c374a33c21e5799d97cfc27655983305202826ff8d25c2b5823b5ee9ecfccc"
+              },
+              "review_status": "PASS_ORIGINAL_WESTERN_RETRY_FALLBACK",
+              "reviewed_at": "2026-12-09T22:00:28.288893+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/retry-fallback/m8g/state.json",
+                "sha256": "c8f3faecdc134bf2511031de5adc411af31507718d759530f31539e9a3f16994"
+              },
+              "original_case_state_sha256": "c8f3faecdc134bf2511031de5adc411af31507718d759530f31539e9a3f16994",
+              "cleanup": "exact ordinary case cleanup accepted; temporary retry snapshot cleanup is recorded separately"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-retry-fallback-root-review-1/review.json",
+                "sha256": "dc9120ca396520afea7ea3ecd73affb303b7eacc59356db00e64294a181f0e46"
+              },
+              "review_status": "PASS_G5G_PERSISTED_RETRY_AND_SLOT_B_FALLBACK_ORDINARY_CLEANUP_COMPLETE",
+              "reviewed_at": "2026-12-09T20:41:50.829177+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/east/executor/cases/retry-fallback/g5g/state.json",
+                "sha256": "0a3b294042245b915282d802454827b8f1de7939e551851531338e16da5f902f"
+              },
+              "original_case_state_sha256": "0a3b294042245b915282d802454827b8f1de7939e551851531338e16da5f902f",
+              "cleanup": "exact ordinary case cleanup accepted; temporary retry snapshot cleanup is recorded separately"
+            }
+          ]
+        },
+        {
+          "case": "vendorcert-dbx",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-vendorcert-dbx-root-review-1/review.json",
+                "sha256": "391b1e990658cc86e845dd989433a705a851c7ef1adf532b479804219e8da3c5"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T22:20:57.220736+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/vendorcert-dbx/m6g/state.json",
+                "sha256": "1f7a991c4afab13306ab71dd28c116e7d54f26ba418e676b69578493b2f3504e"
+              },
+              "original_case_state_sha256": "1f7a991c4afab13306ab71dd28c116e7d54f26ba418e676b69578493b2f3504e",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-vendorcert-dbx-root-review-1/review.json",
+                "sha256": "391b1e990658cc86e845dd989433a705a851c7ef1adf532b479804219e8da3c5"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T22:20:57.220736+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/vendorcert-dbx/m7g/state.json",
+                "sha256": "82ca41a878dff3845aef1fafb6196a98855e911df3c3f58ec536edf884150137"
+              },
+              "original_case_state_sha256": "82ca41a878dff3845aef1fafb6196a98855e911df3c3f58ec536edf884150137",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-vendorcert-dbx-root-review-1/review.json",
+                "sha256": "391b1e990658cc86e845dd989433a705a851c7ef1adf532b479804219e8da3c5"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T22:20:57.220736+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/vendorcert-dbx/m8g/state.json",
+                "sha256": "5fcb9c3627a29b1ac720c37fc1f6716f1e9432ff5ea1696d185e2d2dcf0cefc9"
+              },
+              "original_case_state_sha256": "5fcb9c3627a29b1ac720c37fc1f6716f1e9432ff5ea1696d185e2d2dcf0cefc9",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-vendorcert-dbx-root-review-1/review.json",
+                "sha256": "40aeef13e7c576a65b5e9eb7e7e5fb06e7b07f6fd81422928df264f1ba8150bb"
+              },
+              "review_status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:02:55.760850+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/east/executor/cases/vendorcert-dbx/g5g/state.json",
+                "sha256": "8d11cd25598540be514ad0d423decd9e282d6ab2147ac8027782b424ed35cc96"
+              },
+              "original_case_state_sha256": "8d11cd25598540be514ad0d423decd9e282d6ab2147ac8027782b424ed35cc96",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "kernel-6.1",
+          "artifact_image": "aarch64-rust-kernel-6.1",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel61-root-review-1/review.json",
+                "sha256": "cabd00666577d709e64f485818dbbdfd52c9db8bc77b5bd560cd73e7f1380fa6"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_1_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T22:47:32.005602+00:00",
+              "original_case_state": {
+                "name": "native-arm-west-kernel61-root-review-1/m6g-state.json",
+                "sha256": "75c8bb2120fe5e50c258498d56d659515a4857352201b86b45d012cf3cbbf759"
+              },
+              "original_case_state_sha256": "75c8bb2120fe5e50c258498d56d659515a4857352201b86b45d012cf3cbbf759",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel61-root-review-1/review.json",
+                "sha256": "cabd00666577d709e64f485818dbbdfd52c9db8bc77b5bd560cd73e7f1380fa6"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_1_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T22:47:32.005602+00:00",
+              "original_case_state": {
+                "name": "native-arm-west-kernel61-root-review-1/m7g-state.json",
+                "sha256": "4303c0c6bb4658f14f29c82e9401feac05796a805aaa4081a98e600b24d7dd5e"
+              },
+              "original_case_state_sha256": "4303c0c6bb4658f14f29c82e9401feac05796a805aaa4081a98e600b24d7dd5e",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel61-root-review-1/review.json",
+                "sha256": "cabd00666577d709e64f485818dbbdfd52c9db8bc77b5bd560cd73e7f1380fa6"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_1_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T22:47:32.005602+00:00",
+              "original_case_state": {
+                "name": "native-arm-west-kernel61-root-review-1/m8g-state.json",
+                "sha256": "fa8c41c45ecb5dd647b6820424ba7cbe149531f7842d0fbc8366fb139e0fe9d7"
+              },
+              "original_case_state_sha256": "fa8c41c45ecb5dd647b6820424ba7cbe149531f7842d0fbc8366fb139e0fe9d7",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-kernel61-root-review-1/review.json",
+                "sha256": "78ae2f5d2272d46826e844b8aa4acf6d6b110c86591961262c470e63af540714"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_1_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:25:09.231859+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-kernel61-root-review-1/state.json",
+                "sha256": "394453662d29af301eb98c6c44aeb41b652743d2026346ffcfc430faf33f6667"
+              },
+              "original_case_state_sha256": "394453662d29af301eb98c6c44aeb41b652743d2026346ffcfc430faf33f6667",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "kernel-6.12",
+          "artifact_image": "aarch64-rust-kernel-6.12",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel612-root-review-1/review.json",
+                "sha256": "badd394784800ecdcf63b9826bb422c5079262f282d0cef2a5f04c9033a20e49"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_12_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T23:09:25.482988+00:00",
+              "original_case_state": {
+                "name": "native-arm-west-kernel612-root-review-1/m6g-state.json",
+                "sha256": "cb94b3a4e5bb41577f91baff1882c9fcc68b589f7a4b53018dc6d8f6d5cb09d8"
+              },
+              "original_case_state_sha256": "cb94b3a4e5bb41577f91baff1882c9fcc68b589f7a4b53018dc6d8f6d5cb09d8",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m7g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel612-root-review-1/review.json",
+                "sha256": "badd394784800ecdcf63b9826bb422c5079262f282d0cef2a5f04c9033a20e49"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_12_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T23:09:25.482988+00:00",
+              "original_case_state": {
+                "name": "native-arm-west-kernel612-root-review-1/m7g-state.json",
+                "sha256": "e1bb376e8f1622f9ce9a39f419d43ff5022662cc8e4f3b15fd90422a813de9dd"
+              },
+              "original_case_state_sha256": "e1bb376e8f1622f9ce9a39f419d43ff5022662cc8e4f3b15fd90422a813de9dd",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "m8g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-west-kernel612-root-review-1/review.json",
+                "sha256": "badd394784800ecdcf63b9826bb422c5079262f282d0cef2a5f04c9033a20e49"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_12_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T23:09:25.482988+00:00",
+              "original_case_state": {
+                "name": "native-arm-west-kernel612-root-review-1/m8g-state.json",
+                "sha256": "319cbcf518eb6664fea2b9f39ea1b324710164b5803d6e03e21152de7de407bb"
+              },
+              "original_case_state_sha256": "319cbcf518eb6664fea2b9f39ea1b324710164b5803d6e03e21152de7de407bb",
+              "cleanup": "exact ordinary case cleanup accepted"
+            },
+            {
+              "family": "g5g",
+              "status": "accepted",
+              "review": {
+                "name": "native-arm-g5g-kernel612-root-review-1/review.json",
+                "sha256": "975936ea0c8c1ae9238b3ec45af893cf9801b415f68d26076350e78dbb31bc84"
+              },
+              "review_status": "PASS_MATCHED_KERNEL_6_12_AND_EXACT_CLEANUP",
+              "reviewed_at": "2026-12-09T21:44:36.325803+00:00",
+              "original_case_state": {
+                "name": "native-arm-g5g-kernel612-root-review-1/state.json",
+                "sha256": "bceab16fcce3127925d359cda75fbd5c38fe28ddb4fbe9f5183c8e5119666773"
+              },
+              "original_case_state_sha256": "bceab16fcce3127925d359cda75fbd5c38fe28ddb4fbe9f5183c8e5119666773",
+              "cleanup": "exact ordinary case cleanup accepted"
+            }
+          ]
+        },
+        {
+          "case": "wrong-db",
+          "artifact_image": "aarch64-rust-target",
+          "derivative_binding": "The accepted review binds the original publication and case-state hashes. Mutated firmware fixtures are derivatives of this image; their bytes are not asserted equal to its archives.",
+          "families": [
+            {
+              "family": "m6g",
+              "status": "unknown",
+              "review": {
+                "name": "native-arm-west-wrong-db-root-review-1/review.json",
+                "sha256": "a796a4f1ac2f10a1199255e1f395bbf9d1a7c97e15adf9481879620cd7f64b09"
+              },
+              "review_status": "COMPLETE_ORIGINAL_UNKNOWNS_PRESERVED",
+              "reviewed_at": "2026-12-09T23:52:05.035381+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/wrong-db/m6g/state.json",
+                "sha256": "4986af159ed0df3cc74a29cb37676827e9d2558e509d1a54314b718af250da41"
+              },
+              "original_case_state_sha256": "4986af159ed0df3cc74a29cb37676827e9d2558e509d1a54314b718af250da41",
+              "cleanup": "exact ordinary case cleanup accepted",
+              "observed_limits": {
+                "original_verdict": "UNKNOWN",
+                "reason": "Observation budget expired without all exact console predicates",
+                "console_observations": 42,
+                "marker_counts": {
+                  "Access Denied": 0,
+                  "Security Violation": 0,
+                  "BRBOOT": 0,
+                  "Linux version ": 0,
+                  "Welcome to Bottlerocket": 0,
+                  "No bootable device": 40
+                },
+                "predicate_counts": {
+                  "firmware_refusal": 0,
+                  "loader_not_run": 42,
+                  "linux_not_run": 42
+                }
+              }
+            },
+            {
+              "family": "m7g",
+              "status": "unknown",
+              "review": {
+                "name": "native-arm-west-wrong-db-root-review-1/review.json",
+                "sha256": "a796a4f1ac2f10a1199255e1f395bbf9d1a7c97e15adf9481879620cd7f64b09"
+              },
+              "review_status": "COMPLETE_ORIGINAL_UNKNOWNS_PRESERVED",
+              "reviewed_at": "2026-12-09T23:52:05.035381+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/wrong-db/m7g/state.json",
+                "sha256": "3677900c3cd78371683cbd3621446f85d9d74aff93741d1267683ae062d1fee8"
+              },
+              "original_case_state_sha256": "3677900c3cd78371683cbd3621446f85d9d74aff93741d1267683ae062d1fee8",
+              "cleanup": "exact ordinary case cleanup accepted",
+              "observed_limits": {
+                "original_verdict": "UNKNOWN",
+                "reason": "Observation budget expired without all exact console predicates",
+                "console_observations": 42,
+                "marker_counts": {
+                  "Access Denied": 0,
+                  "Security Violation": 0,
+                  "BRBOOT": 0,
+                  "Linux version ": 0,
+                  "Welcome to Bottlerocket": 0,
+                  "No bootable device": 40
+                },
+                "predicate_counts": {
+                  "firmware_refusal": 0,
+                  "loader_not_run": 42,
+                  "linux_not_run": 42
+                }
+              }
+            },
+            {
+              "family": "m8g",
+              "status": "unknown",
+              "review": {
+                "name": "native-arm-west-wrong-db-root-review-1/review.json",
+                "sha256": "a796a4f1ac2f10a1199255e1f395bbf9d1a7c97e15adf9481879620cd7f64b09"
+              },
+              "review_status": "COMPLETE_ORIGINAL_UNKNOWNS_PRESERVED",
+              "reviewed_at": "2026-12-09T23:52:05.035381+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/wrong-db/m8g/state.json",
+                "sha256": "7db3d8f694cd85f07efad991f5b322588c6c4d5b830ac0e91491f61ba3325942"
+              },
+              "original_case_state_sha256": "7db3d8f694cd85f07efad991f5b322588c6c4d5b830ac0e91491f61ba3325942",
+              "cleanup": "exact ordinary case cleanup accepted",
+              "observed_limits": {
+                "original_verdict": "UNKNOWN",
+                "reason": "Observation budget expired without all exact console predicates",
+                "console_observations": 42,
+                "marker_counts": {
+                  "Access Denied": 0,
+                  "Security Violation": 0,
+                  "BRBOOT": 0,
+                  "Linux version ": 0,
+                  "Welcome to Bottlerocket": 0,
+                  "No bootable device": 40
+                },
+                "predicate_counts": {
+                  "firmware_refusal": 0,
+                  "loader_not_run": 42,
+                  "linux_not_run": 42
+                }
+              }
+            },
+            {
+              "family": "g5g",
+              "status": "unknown",
+              "review": {
+                "name": "native-arm-g5g-wrong-db-root-review-1/review.json",
+                "sha256": "b2842b66589046575ac57e4b9b26496855ac672ab1e87f5405dda1a389d2bb08"
+              },
+              "review_status": "COMPLETE_ORIGINAL_UNKNOWN_PRESERVED",
+              "reviewed_at": "2026-12-09T22:22:23.043235+00:00",
+              "original_case_state": {
+                "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/east/executor/cases/wrong-db/g5g/state.json",
+                "sha256": "acd5391bf38d159a43631495bce1ca648fc706fb4319e603cbd4e97090d64834"
+              },
+              "original_case_state_sha256": "acd5391bf38d159a43631495bce1ca648fc706fb4319e603cbd4e97090d64834",
+              "cleanup": "exact ordinary case cleanup accepted",
+              "observed_limits": {
+                "original_verdict": "UNKNOWN",
+                "reason": "Observation budget expired without all exact console predicates",
+                "console_observations": 43,
+                "marker_counts": {
+                  "Access Denied": 0,
+                  "Security Violation": 0,
+                  "BRBOOT": 0,
+                  "Linux version ": 0,
+                  "Welcome to Bottlerocket": 0,
+                  "No bootable device": 41
+                },
+                "predicate_counts": {
+                  "firmware_refusal": 0,
+                  "loader_not_run": 43,
+                  "linux_not_run": 43
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "accepted_root_reviews": [
+        {
+          "id": "west",
+          "record": {
+            "name": "native-arm-west-continuation-root-review-1/review.json",
+            "sha256": "ac53c2db823242ea705c0aa0239e375288b7a3d3be7266918d0e6ed3796ffb6e"
+          },
+          "status": "PASS_THREE_ORIGINAL_WEST_INSTANCES_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T19:08:14.352512+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        },
+        {
+          "id": "unsigned",
+          "record": {
+            "name": "native-arm-g5g-kernel-unsigned-root-review-1/review.json",
+            "sha256": "1af91526896f3f045292f90ca418338566166d5b7fcbb2549796bdebb160697a"
+          },
+          "status": "PASS_UNSIGNED_KERNEL_REFUSAL_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T19:07:46.519458+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        },
+        {
+          "id": "config_bytes",
+          "record": {
+            "name": "native-arm-g5g-config-bytes-root-review-1/review.json",
+            "sha256": "b8250efbc0572c9fa9ceb82c8ab6796880cfe878cf3db4750fb5beefe1b86535"
+          },
+          "status": "PASS_MODIFIED_CONFIGURATION_REFUSAL_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T19:30:28.446012+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        },
+        {
+          "id": "fresh_west_kernel_bytes",
+          "record": {
+            "name": "native-arm-f8-fresh-inventory-root-review-1/review.json",
+            "sha256": "117d95242a85a1d06dcb0f9e1c3331fae011f25ea0a214ec252300e6b3b1878d"
+          },
+          "status": "PASS_F8_FRESH_NATIVE_INVENTORY_FIX_AND_THREE_KERNEL_BYTE_CASES",
+          "at": "2026-12-09T19:40:39.435984+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        },
+        {
+          "id": "config_signature",
+          "record": {
+            "name": "native-arm-g5g-config-signature-root-review-1/review.json",
+            "sha256": "21ae2442f8a66e0d76ede273a51f2a982da2065d6b4fb363d012dd12b4604e31"
+          },
+          "status": "PASS_DAMAGED_CONFIGURATION_SIGNATURE_REFUSAL_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T19:54:33.388029+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        },
+        {
+          "id": "west_unsigned",
+          "record": {
+            "name": "native-arm-west-kernel-unsigned-root-review-1/review.json",
+            "sha256": "b3eb193041187d381e7362a98ee2955064a01a898384d825c1152e3b12c7b8f2"
+          },
+          "status": "PASS_THREE_UNSIGNED_KERNEL_REFUSALS_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T20:08:01.992697+00:00",
+          "scope": "Three original refusal cases, original console predicates replayed and exact instance/two-volume/one-interface cleanup. Publication and case commands reaped0. No positive Linux boot claim."
+        },
+        {
+          "id": "g5g_missing_bootconfig",
+          "record": {
+            "name": "native-arm-g5g-missing-bootconfig-root-review-1/review.json",
+            "sha256": "545e9eb467d096e4f05013471b12cf1ce611aee754b08337d8e66cef3c33fa3a"
+          },
+          "status": "PASS_OPTIONAL_BOOTCONFIG_BOOT_RUNTIME_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T20:13:45.162971+00:00",
+          "scope": "Original runtime, console and optional-input records are identical to the independently reviewed captured state. Terminal exact cleanup and original command reaping now complete. Earlier failed root assumption and initial empty console preserved."
+        },
+        {
+          "id": "west_config_bytes",
+          "record": {
+            "name": "native-arm-west-config-bytes-root-review-1/review.json",
+            "sha256": "0bc260fe941ad63a17ed7aa16fa5da1f0c10d54b4911e482df25ab3c227f09aa"
+          },
+          "status": "PASS_THREE_MODIFIED_CONFIGURATION_REFUSALS_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T20:35:20.252334+00:00",
+          "scope": "Three original refusal cases, original console predicates replayed and exact instance/two-volume/one-interface cleanup. Publication and case commands reaped0. No positive Linux boot claim."
+        },
+        {
+          "id": "g5g_retry_fallback",
+          "record": {
+            "name": "native-arm-g5g-retry-fallback-root-review-1/review.json",
+            "sha256": "dc9120ca396520afea7ea3ecd73affb303b7eacc59356db00e64294a181f0e46"
+          },
+          "status": "PASS_G5G_PERSISTED_RETRY_AND_SLOT_B_FALLBACK_ORDINARY_CLEANUP_COMPLETE",
+          "at": "2026-12-09T20:41:50.829177+00:00",
+          "scope": "Original first refusal, persisted GPT exhaustion and exact slot-B second boot. Original raw console, SSM, publication, inventory, cleanup, and process gates replayed. Explicit second start; no automatic updater recovery claim. Snapshot retained until regional sequence terminal."
+        },
+        {
+          "id": "west_config_signature",
+          "record": {
+            "name": "native-arm-west-config-signature-root-review-1/review.json",
+            "sha256": "b149c2deeb579264003864e31176d755e9d46482f1b6788e93f38e512bc8f331"
+          },
+          "status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T21:02:55.678365+00:00",
+          "scope": "Original refusal predicates and raw provider console replayed. Exact instance, two volumes and one interface cleaned per family. Publication and case commands reaped with zero exit status. No positive Linux boot claim."
+        },
+        {
+          "id": "g5g_vendorcert_dbx",
+          "record": {
+            "name": "native-arm-g5g-vendorcert-dbx-root-review-1/review.json",
+            "sha256": "40aeef13e7c576a65b5e9eb7e7e5fb06e7b07f6fd81422928df264f1ba8150bb"
+          },
+          "status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T21:02:55.760850+00:00",
+          "scope": "Original refusal predicates and raw provider console replayed. Exact instance, two volumes and one interface cleaned per family. Publication and case commands reaped with zero exit status. No positive Linux boot claim."
+        },
+        {
+          "id": "g5g_kernel_6_1",
+          "record": {
+            "name": "native-arm-g5g-kernel61-root-review-1/review.json",
+            "sha256": "78ae2f5d2272d46826e844b8aa4acf6d6b110c86591961262c470e63af540714"
+          },
+          "status": "PASS_MATCHED_KERNEL_6_1_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T21:25:09.231859+00:00",
+          "scope": "One original F7 G5g matched kernel-6.1 case. Parent read final capture/verifier/report, replayed captured data, checked original publication and case indexes, original cleanup predicates, unchanged terminal state and absent process IDs. No additional cloud request or payload rehash for this acceptance."
+        },
+        {
+          "id": "west_missing_bootconfig",
+          "record": {
+            "name": "native-arm-west-missing-bootconfig-root-review-1/review.json",
+            "sha256": "2798b5792738d09bb930a75c40dc150dfbd2cf31e0ae7399537e9387b564888c"
+          },
+          "status": "PASS_OPTIONAL_BOOTCONFIG_ABSENT_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T21:28:24.023969+00:00",
+          "scope": "Three original F8 western cases. Seven console and thirteen runtime predicates each, original omission and publication binding, exact cleanup and both original process receipts. Matched-kernel filesystem predicates do not apply. No new cloud request or payload rehash."
+        },
+        {
+          "id": "g5g_kernel_6_12",
+          "record": {
+            "name": "native-arm-g5g-kernel612-root-review-1/review.json",
+            "sha256": "975936ea0c8c1ae9238b3ec45af893cf9801b415f68d26076350e78dbb31bc84"
+          },
+          "status": "PASS_MATCHED_KERNEL_6_12_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T21:44:36.325803+00:00",
+          "scope": "One original F7 G5g matched kernel6.12 case. Parent reviewed all changes against previously fully read source, read final report, reproduced offline replay and original publication/inspect_state checks, checked both original evidence indexes, exact cleanup, current unchanged state and absent original PIDs. No new cloud request or payload rehash."
+        },
+        {
+          "id": "west_retry_fallback",
+          "record": {
+            "name": "native-arm-west-retry-fallback-root-review-1/review.json",
+            "sha256": "a2c374a33c21e5799d97cfc27655983305202826ff8d25c2b5823b5ee9ecfccc"
+          },
+          "status": "PASS_ORIGINAL_WESTERN_RETRY_FALLBACK",
+          "at": "2026-12-09T22:00:28.288893+00:00",
+          "scope": [
+            "Each case passes the original first refusal, persisted A retry exhaustion and explicit same-instance restart into B.",
+            "The original observations do not exclude an intervening automatic B boot before the stopped snapshot.",
+            "PRIVATE bit57 changed after publication and before the snapshot. The source identifies its legitimate userspace writer; its actual writer and timing are unobserved.",
+            "All3 retry snapshots remain retained until west regional sequence terminal and separate exact cleanup release.",
+            "No18-check filesystem proof applies to retry-fallback. No original evidence or predicate changed."
+          ]
+        },
+        {
+          "id": "west_vendorcert_dbx",
+          "record": {
+            "name": "native-arm-west-vendorcert-dbx-root-review-1/review.json",
+            "sha256": "391b1e990658cc86e845dd989433a705a851c7ef1adf532b479804219e8da3c5"
+          },
+          "status": "PASS_ORIGINAL_REFUSAL_PREDICATES_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T22:20:57.220736+00:00",
+          "scope": "Original refusal predicates and raw provider console replayed. Exact instance, two volumes and one interface cleaned per family. Publication and case commands reaped with zero exit status. No positive Linux boot claim."
+        },
+        {
+          "id": "west_kernel_6_1",
+          "record": {
+            "name": "native-arm-west-kernel61-root-review-1/review.json",
+            "sha256": "cabd00666577d709e64f485818dbbdfd52c9db8bc77b5bd560cd73e7f1380fa6"
+          },
+          "status": "PASS_MATCHED_KERNEL_6_1_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T22:47:32.005602+00:00",
+          "scope": "Three original F8 western matched kernel6.1 cases. Root checked unchanged reviewed code, all current original and captured bytes, original predicates, exact cleanup, absent reaped process IDs and a third byte-identical offline replay. No new cloud requests or payload rehashes."
+        },
+        {
+          "id": "west_kernel_6_12",
+          "record": {
+            "name": "native-arm-west-kernel612-root-review-1/review.json",
+            "sha256": "badd394784800ecdcf63b9826bb422c5079262f282d0cef2a5f04c9033a20e49"
+          },
+          "status": "PASS_MATCHED_KERNEL_6_12_AND_EXACT_CLEANUP",
+          "at": "2026-12-09T23:09:25.482988+00:00",
+          "scope": "Three original F8 western matched kernel6.12 cases. Root checked unchanged reviewed code, all current original and captured bytes, original predicates, exact cleanup, absent reaped process IDs and a third byte-identical offline replay. Expected kernel and ESP hashes equal the already accepted G5g matched fixture. Six distinct western instances and boot IDs across both kernel-series reviews. No new cloud requests or payload rehashes."
+        },
+        {
+          "id": "g5g_no_tpm",
+          "record": {
+            "name": "native-arm-first-g5g-complete-root-review-1/review.json",
+            "sha256": "ed088cb7253fbfaeaab9995379803237e467095c559791e45a6bccdea05c7b5c"
+          },
+          "status": "PASS_FIRST_G5G_CASE_AND_EXACT_CLEANUP_REMAINING_MATRIX_RELEASED",
+          "at": "2026-12-09T18:22:12.851630+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        },
+        {
+          "id": "g5g_kernel_bytes",
+          "record": {
+            "name": "native-arm-g5g-kernel-bytes-root-review-1/review.json",
+            "sha256": "f06e8dfea58518b7675162c487f51bc4e6b2b3a762999ecba36a8f797fa319d0"
+          },
+          "status": "PASS_EXACT_KERNEL_DIGEST_REFUSAL_AND_CLEANUP",
+          "at": "2026-12-09T18:48:09.091237+00:00",
+          "scope": "Original case predicates and exact ordinary cleanup, as recorded in this root review."
+        }
+      ],
+      "unknown_root_reviews": [
+        {
+          "id": "g5g_wrong_db",
+          "record": {
+            "name": "native-arm-g5g-wrong-db-root-review-1/review.json",
+            "sha256": "b2842b66589046575ac57e4b9b26496855ac672ab1e87f5405dda1a389d2bb08"
+          },
+          "status": "COMPLETE_ORIGINAL_UNKNOWN_PRESERVED",
+          "at": "2026-12-09T22:22:23.043235+00:00",
+          "scope": [
+            "Exact raw provider observations establish missing explicit authentication-refusal evidence, not the unobserved cause.",
+            "UNKNOWN is not promoted to PASS and contributes no accepted case.",
+            "Private baseline publication resources remain retained. Exact instance, two volumes and one interface were cleaned.",
+            "No broader observer diagnostic was repeated."
+          ]
+        },
+        {
+          "id": "west_wrong_db",
+          "record": {
+            "name": "native-arm-west-wrong-db-root-review-1/review.json",
+            "sha256": "a796a4f1ac2f10a1199255e1f395bbf9d1a7c97e15adf9481879620cd7f64b09"
+          },
+          "status": "COMPLETE_ORIGINAL_UNKNOWNS_PRESERVED",
+          "at": "2026-12-09T23:52:05.035381+00:00",
+          "scope": [
+            "Original UNKNOWN verdicts remain unaccepted. Generic No bootable device does not prove the authentication cause.",
+            "Exact ordinary cleanup verified. Private publication images and snapshots retained.",
+            "No broader observer diagnostic repeated."
+          ]
+        }
+      ]
+    }
+  },
+  "artifact_identity": {
+    "evidence_level": "metadata-bound",
+    "sdk": {
+      "host": "linux/arm64",
+      "source": {
+        "equal_public_commit": "302118e20458c9b4d7e7352ed818a692b3f9bfa0",
+        "verified_paths": 133,
+        "canonical_aggregate_sha256": "2d851b2db9b9ee7bef89fdd0dcaf11801650d363ffca5f6af032a60ec881f31d",
+        "source_equal": true
+      },
+      "source_record": {
+        "name": "native-build/evidence/sdk-v2-source-before.json",
+        "sha256": "349ba46fc931755094d347cb3b786066fe3818664a52bc84b258b666a00ddd40"
+      },
+      "image_config_digest": "sha256:efcbf4117304e21b2c8f37ae557dc7ed2a814cb475f4d874bdbce2d0a53d38c9",
+      "index_digest": "sha256:7e601176740c2d56d029320179ca9c48c7d543084c9397d1b0fdf24c5f10adc9",
+      "runtime_manifest_digest": "sha256:0c7452a066df7da49925ceb4fcd201062d09ae69351889edf9f307a83fc9a857",
+      "identity_records": [
+        {
+          "name": "native-build/native-kernel-qualification/evidence/sdk-local-identity.json",
+          "sha256": "f7c0cbc7c79c4cc741277e8b5f1f53e2f6e002da06e978bd1d524989a6f9bd99"
+        },
+        {
+          "name": "native-build/native-kernel-qualification/evidence/sdk-registry-identity.json",
+          "sha256": "66de4e418b6cd41658834bdfa2e13ba85cf13b0950bfba9c3c9929754fe1cc1e"
+        }
+      ]
+    },
+    "compiler": {
+      "version_output": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (built from a source tarball)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+      "sysroot_label": "SDK /usr/libexec/rust",
+      "manifest_record": {
+        "name": "native-build/native-kernel-qualification/evidence/normal-compiler.json",
+        "sha256": "7cd763ff78b32aa57b982365ba0b1f7d493ae254295cd39b3fddfe180141b415"
+      },
+      "selected_file_hashes_relative_to_sysroot": {
+        "bin/cargo": "4127b39ef42f8ae692c3aad99c0ab6b1723e5e696519a57af73988ce6f98e46f",
+        "bin/rustc": "4f0c7d1b18d6f6faa109780e41a3d7238fb6a0e4c891c3aa5b490993ddd9d245",
+        "lib/libLLVM-23-rust-1.99.1-stable.so": "ed06fbed8d297efa92979aeb227a4ce5b87b1a462d0aeac66d093300fad74824",
+        "lib/libLLVM.so.23.1-rust-1.99.1-stable": "f7dee6815539923d4a989378d094c1336888a782e842708fd94fb5afe489afae",
+        "lib/librustc_driver-7178bb4b6f13fa40.so": "f5f23ff0ff7d559379b97db3942251ed79828972a3a0a69107513b977a7cac2c",
+        "lib/rustlib/aarch64-unknown-linux-gnu/bin/rust-lld": "6135f680aeefbe19bd03ceaf58fe328a5fd48f8ec3bfbc750107ebf048e191a0",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libaddr2line-d5b3876acd3c5692.rlib": "21fd84fd62e6e3236de2469b3693d281f163816311fb154066b03ce2655ae8e9",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libaddr2line-d5b3876acd3c5692.rmeta": "3f4eb6815e8e7596ca2dbec75a483cb2199da999d169a1d006a100d209a8fdee",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libadler2-03323d7c8a25ddf9.rlib": "2fe5f5b20dca532430ac1434506013e3d0fd320b65faf42d1641c367404e415d",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libadler2-03323d7c8a25ddf9.rmeta": "c2bea6def977f0bec0609a32743234b9a7a223d4601f0115b79608ab2dea7cfe",
+        "lib/rustlib/aarch64-unknown-uefi/lib/liballoc-fc4b5050d982b9c7.rlib": "31212947894aa3236a0b6156fdfd050aa32e35dba144b959eb160526745a2cce",
+        "lib/rustlib/aarch64-unknown-uefi/lib/liballoc-fc4b5050d982b9c7.rmeta": "6e8938ec6c2f8aef8f7c0c180b0d9b077a2cefd1915089e07f857b8b1e9d9c3a",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libcfg_if-3b498f3fae266734.rlib": "292c029bcd67d714a95039ba7ad991a6ebfca9e68be2ddc92f40e7456948067c",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libcfg_if-3b498f3fae266734.rmeta": "b2a0db37700a2854e61875bd8a7af2f46bf7619994c03430bf9bdb366b005e1e",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libcompiler_builtins-16f87cfc84af94b1.rlib": "eaec7905714615f3533414ead1f7ed3013f04318ffae081770785c143b4643f8",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libcompiler_builtins-16f87cfc84af94b1.rmeta": "8a3c0dc53d2bfb615bbca67432fa6fca041912234b19bcbf9cb52a5da1435ea4",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libcore-dad09db5807f5df2.rlib": "1f01487be13a754be7606c23d584a3693ad8ac5d297d3266ab910e4f360bc722",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libcore-dad09db5807f5df2.rmeta": "f813e5e4a2aa92a515f948122c26867459eebbe493e39acef61823433a9deeee",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libgetopts-0dea83fbcd742ddc.rlib": "108f02102bfa4122b5588780a953f8488af898a18352ebdd3b726ea495933f97",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libgetopts-0dea83fbcd742ddc.rmeta": "ffeb1e1404ede037be8ce6140025d2803971ac9fce86ff1fd708e0d739a14931",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libgimli-bcca43c19eb7c65c.rlib": "444c85bec0d285a47a08279bd59886d8680c79d6e1213b3a450b372a4c419fbc",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libgimli-bcca43c19eb7c65c.rmeta": "ad99f52cb7cae03493a1a3521b101e56c1cb85b132cdaf5bb3aa30d30c4084c1",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libhashbrown-9b33dfcbb3d82977.rlib": "d35cb76fbe1938fc1ad5645a23aa89f84eb426090c1d1b551deba8ad10fa111b",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libhashbrown-9b33dfcbb3d82977.rmeta": "9600b7214adee9da5dada3183121ba9f993ec98e7bf68ab8b2d93330788f543f",
+        "lib/rustlib/aarch64-unknown-uefi/lib/liblibc-ef30f5f5eca3783c.rlib": "0ad39971b9bd55e7416761ecd8ef6e18213c08d96d16690673d8f3847ff9ac8f",
+        "lib/rustlib/aarch64-unknown-uefi/lib/liblibc-ef30f5f5eca3783c.rmeta": "62d3bd347a35556201da82f49b4babbb1720661b07ce866bad80bef055af184f",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libmemchr-c860d9d7d48e2485.rlib": "aac57842b37914392966745e09ef5028792a030cb261e7b41cea429414fc1259",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libmemchr-c860d9d7d48e2485.rmeta": "97c19503e27735f1b8fdf203b55a88bc79ac3b6a0a87e133c79ec7f7ba503654",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libminiz_oxide-056e527b09419731.rlib": "19b46039aa6f439911835decbbe62e8c65c9306b226b887c54f0dc1eec1cfc5c",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libminiz_oxide-056e527b09419731.rmeta": "b12f527bf6494be2939d37d61ec2b098beb24cac026aa2e4ff2ac740d55e6511",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libobject-437715d46c6183d1.rlib": "f2cf6b9eb7c573d128d7879007efcd74d8fdf9d886a894a04f16e7045f44eb05",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libobject-437715d46c6183d1.rmeta": "e5034b7c2d36c646714a99ce4272868351fc62226a4462394482a57a40dd9e30",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libpanic_abort-c2903dc98331b21f.rlib": "cf27ebe98cdd545b6ed70bfe172c3039811eec82e4eb8257d13bb77bf5545da4",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libpanic_abort-c2903dc98331b21f.rmeta": "3146408c24f52515a2e653bdbcbf106e235541054f36d64e468f1b8f3cc0ddcc",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libpanic_unwind-280978860ea93b75.rlib": "870499883c54d132ba30fdad97bdfff56dc4365be70b9a160717d6660f67b630",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libpanic_unwind-280978860ea93b75.rmeta": "f6735f0d607427323b7b79968539004694490fd810ff66868ca7615d45e2a3f7",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libproc_macro-5eb731a865cdb22c.rlib": "bca9bbe7230c392a478dd23b685b8b0dd73bbbc7f45cfd01035e75f7a32adf3b",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libproc_macro-5eb731a865cdb22c.rmeta": "cc3e08eedff7a076c236805e4058faddd6cd19bd8164971ff18f9705052d7101",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libr_efi-4a2bbbc712d9bcba.rlib": "f95e14c0ef568ac885d213caf65d63110ff3f8b0ef54af2588e9d03ff7c30f1b",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libr_efi-4a2bbbc712d9bcba.rmeta": "382130026f0d6d194eaa52e74554156176a9cd09fbe5539a3d2219e351b8bd12",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libr_efi_alloc-6bbac30c35bbc0bb.rlib": "a7628475865e0858682853694a72e47ed5c8e495ced9711c94bb49ed5cebe015",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libr_efi_alloc-6bbac30c35bbc0bb.rmeta": "bbc13d725be5f5ff02aa69a2e858de3b89145b91f8718fe505cd9760ff601fed",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_demangle-c715eca18e0ebb3f.rlib": "ffabc2d93327f3c72a2790a199adb2e6e8cc66d30c68f5b3591f7baaeeeb7083",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_demangle-c715eca18e0ebb3f.rmeta": "c017bbc4d44e485217832bbceccfc9aaf4b2c551c399c12565588429158e6755",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_literal_escaper-2434d4a22170667d.rlib": "c253f35df08eb8447ae60a9a38856acd7f225fd28916fa2c4b930d3d4599f1b3",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_literal_escaper-2434d4a22170667d.rmeta": "4202b5028b35a8c5262e963f22651b5c8eed8f79ded971dfa83db423b7bdc3da",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_std_workspace_alloc-eea8f770ab44dc31.rlib": "5f9ceaf85042ba64db93873c59f207fa9f1ba005c666448c472aa2935972ac67",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_std_workspace_alloc-eea8f770ab44dc31.rmeta": "ed1ab17fb65309595c5fd939d389284ec5a68b2c6095e07a85c0806ac4ca49db",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_std_workspace_core-a47a98417a051e3e.rlib": "883ebd046e470d04e22729210ed1b3a4a8907f6d16590647c564303fabbca848",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_std_workspace_core-a47a98417a051e3e.rmeta": "0a3a8b5ac0760c8cdbd8d603db58c3a9a42623c16f2bdb60428b76a1677c3171",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_std_workspace_std-1b5b11ac837f9fe8.rlib": "f4cffdccde8aa86283f2e7706467f01e20d61c5ce4da7fc9a3a3993895c5cdf8",
+        "lib/rustlib/aarch64-unknown-uefi/lib/librustc_std_workspace_std-1b5b11ac837f9fe8.rmeta": "25669113978f190e9306eb0ccb6cdc5c01331308ba9e5ed8673a3c9670b16287",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libstd-5ae4102a5e256bd3.rlib": "27fc5ecf063d7d215eed16ffa28b4c7bf5f1d540133436ada5bdeddcf6070f87",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libstd-5ae4102a5e256bd3.rmeta": "76e46d969a7328b43d3f12c24215818c570239f164523b12b088fdf8d740ddce",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libstd_detect-5492dee40a3bf208.rlib": "04ed25566239eb2c10fb5e2529484f7df6b231a50681aab75037d06377d76cb7",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libstd_detect-5492dee40a3bf208.rmeta": "c46e6ec70348b0076b5dd3f019fa40ea0ef6030ee3a28ff49954db3548cb0350",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libsysroot-15dd7d737020fd55.rlib": "e6bd6a3e618abfe052f7106e40584d36c9f1f0db7e9ec399a4029fe741e16be3",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libsysroot-15dd7d737020fd55.rmeta": "fedabd756d196cd4418fe3934233b3e820b57560c72e67e93f1b0df78bfd6ca8",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libtest-793af279d7511e44.rlib": "7d4e30a23068508a78b0a6d481cad5a1959097a8add8819db7f92ad5d4cfa4d8",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libtest-793af279d7511e44.rmeta": "83db661a7d23a36c6b48a046cf5205fb77e6f7c08ed6612c15d4daeb533f62c9",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libunwind-6212157524812bb4.rlib": "6a7355ae4d1ee63352948474eed38cc724ead039997764f4a9e8330f7e9b9737",
+        "lib/rustlib/aarch64-unknown-uefi/lib/libunwind-6212157524812bb4.rmeta": "e17bb481fee03f8e90e64844f3546a34f2cf9b6f4c3b06253e3fc3a2165fc48d",
+        "lib/rustlib/manifest-rust-std-aarch64-unknown-uefi": "ed7f64bde74e637d444f1a454b5811b55b1a3f2071fc3889ba6a4326b92445d4",
+        "lib/rustlib/manifest-rust-std-x86_64-unknown-uefi": "5be2b2c52bee6f3855786651de68fcd8506cab9ddbfd06000956dfb0bc3633ed",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libaddr2line-540ddc99b115bdcf.rlib": "4f64b1021ebf09de7f8e42a36137993510e684f9fb0c68ce70a80a84c630adde",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libaddr2line-540ddc99b115bdcf.rmeta": "1a8cc4e2e668bc1347f3272fadbab042a8a409d66847bd6ab38948048da9f8c5",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libadler2-8285bf60c812b2a4.rlib": "12f1be8849f3086e56d8dc56209772a00e3c6a927aa888fc4d80af00e35fd907",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libadler2-8285bf60c812b2a4.rmeta": "30ce9ae5bc68722d4067ae14ba6be4e5641af076f6908e1ab8637a04c5ece955",
+        "lib/rustlib/x86_64-unknown-uefi/lib/liballoc-ae4319576b00120d.rlib": "5bf8ab86975913a409be3fc254f90556a50fea586a6ddeae04f055cb3ec37d7a",
+        "lib/rustlib/x86_64-unknown-uefi/lib/liballoc-ae4319576b00120d.rmeta": "5c4007d9aa79a685908697dcb0184990c6079433e548abec0a4499f03a3dc47f",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libcfg_if-b97c9df4fee3a744.rlib": "0ab892fd513bdec195e97d91cbe5aaf53c56a653efea385cfe12906c261e2616",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libcfg_if-b97c9df4fee3a744.rmeta": "27f3291c78f2b410918ab4d5363a7ecac7b0392c4214b6e7a77f4bb97abcd562",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libcompiler_builtins-28eaf729215e6ad5.rlib": "344fdb3d14267032255f9747af4a12bfe3dae47531f86a087eb314e652511ac2",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libcompiler_builtins-28eaf729215e6ad5.rmeta": "28aeec385e5656652119e8f573f7859de5ae06632f47e6b3b8154ce0954c3d67",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libcore-1d298548ed861601.rlib": "c32b928d78158ad2e8aa0c44c54c92078976192cd224368aff8744d0ac2cbbcd",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libcore-1d298548ed861601.rmeta": "ec352ac7ea798d6b88e09bbe2c526f2941f1899bd8a7b74abc36fc2cf4460b89",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libgetopts-de99c69d96037b19.rlib": "2a7be14505a69f553e006da2888a4ec0cf6e5ce3aac9fa57578ffb91e6c6063e",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libgetopts-de99c69d96037b19.rmeta": "fe3e35a9f17f0db649ac62356c14a8fd2df2207d2001bf4688a16b47ace8aae7",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libgimli-db82f6c868f88af4.rlib": "dc036a9d393ce9987023dd5e5b7bee36a46b9da0c996972b5b8e89b0bcf8ab89",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libgimli-db82f6c868f88af4.rmeta": "dfe8704f93f1ca5fd3c1ac9fb5d4a3edf5cce10e00d1cd4ac748f4313680dfb5",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libhashbrown-38dea2b3642040c6.rlib": "2392b8e21af20b1a28a0986477b812b94634ea04f90df82cd43c811a66add236",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libhashbrown-38dea2b3642040c6.rmeta": "54c324ae99e880155554a54bf8c2a3442a97db3c76bc8f49917765c9ee7fbcfe",
+        "lib/rustlib/x86_64-unknown-uefi/lib/liblibc-2d164c128fa15719.rlib": "94ca76ad24104b155f1733de8e9800eae54ac26398db37c067faf029a82f0379",
+        "lib/rustlib/x86_64-unknown-uefi/lib/liblibc-2d164c128fa15719.rmeta": "d13e21d59a05f76082be71576286bbe0dd38144a7d11317c76afa392f5221e35",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libmemchr-630770d35ce1d6f2.rlib": "10346e5c008cfedf9cd231e792b35983dc98ee4eec2b90df4a477cb88a39dda3",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libmemchr-630770d35ce1d6f2.rmeta": "46ebab877d08754ee803b0e93f4c1eb84b5e90e6bda6368041435434b68da779",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libminiz_oxide-53365cd70eaabb40.rlib": "b7dd8b918aad531e07aed9abdce16c99ffffb4c3910e891e43007bfaf79731b4",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libminiz_oxide-53365cd70eaabb40.rmeta": "4e54827882c6f9509027755d1ce049c800da3647ff0b0366f483c3dc82f2a10b",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libobject-bfcee917d56611fe.rlib": "79a0e7d463260a778c43f79addfbe39a52a71968de5f4e75d0c1cbe9b1619702",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libobject-bfcee917d56611fe.rmeta": "82bb51f6e641ff64e8a90e1b0419a0e2111781740359c5c9cd7dac8d9c0de35c",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libpanic_abort-54b2f98067915807.rlib": "460115ed0d7cb881ae1689307fcf45c90e74485180a0964ab5b57dea5223e8d9",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libpanic_abort-54b2f98067915807.rmeta": "daa7fafcb4db9a927e2d81c6c59fc586e1debeac962a564669751f47aa262d04",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libpanic_unwind-0dd37ded0ec8166a.rlib": "daa3cd0a660e649813de10c07f29a11d8300f4253d2ee92d514de3819203bb7f",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libpanic_unwind-0dd37ded0ec8166a.rmeta": "4a739c39d3464df65a087fa995dea9c8a3e3a8dcca24ae01577263de6471b726",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libproc_macro-f291b4fbd43d7f25.rlib": "65e3f5fc7f0dfb4282c9f4b48404d79094c5a17fec5ac949b9461800269fffba",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libproc_macro-f291b4fbd43d7f25.rmeta": "be2a87720e4ee9710224a9940cc5ee53063476ffc6e4a540d2a5069c1db5ccde",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libr_efi-6328666346786814.rlib": "8b81da47825f2c2ad6ed1e9028c8e106e7076a9b2f7562cfdc26a44637a9f6ca",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libr_efi-6328666346786814.rmeta": "44ddff7968582f466066fc57afa2f5b439a19da95e3d2752e7369ad60f59fb9f",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libr_efi_alloc-d9f91558baa1706e.rlib": "a2670d802eda78b4b536d0ce4c9485ec8b863d653859d6e21afc164aa47fc8a6",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libr_efi_alloc-d9f91558baa1706e.rmeta": "e17a304cbf5942db1e1c70c435accfd94e90e043445ac270abc72fe305cf528d",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_demangle-68134edfc4de057e.rlib": "f2d433bd3a0cfcb67c0c60b68be39524c656e042f6b1a06b045c9d64de6dc18f",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_demangle-68134edfc4de057e.rmeta": "bde6bd8ab096088c9fc8cba1c3093eecb86cf3aa4dae60a3075ad30dbb858af9",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_literal_escaper-cab8046f64527126.rlib": "45fb688a6f2ce2f669e9fce98e2777c3d6abe574cf1861ce1f1e6b21aa29cbdd",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_literal_escaper-cab8046f64527126.rmeta": "7285ca6e274338a4e23fbe4bb49d4aed5730259e283ca602030e0a21f8f309f3",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_std_workspace_alloc-19c6bdb807f6ce59.rlib": "a14936f370c689113555d5db126f1c58ce28ec814396864e1d4bba1f78f4dafe",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_std_workspace_alloc-19c6bdb807f6ce59.rmeta": "7f39cfeeefe225702cf0ea18529b3c8fdc2a53d2c379dd06ac703c0fc778f4b2",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_std_workspace_core-8c1c211dd0b745c9.rlib": "da5ee9d7c5301de651d84bfa0da3b3f10ff0b4d5ad114ba471c6753c92c0e60d",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_std_workspace_core-8c1c211dd0b745c9.rmeta": "34406c4d5fb1472073b5ee41c218d71794a37525c43323eff5c94bc96003eda1",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_std_workspace_std-d10e6c1fba9396a2.rlib": "9addb063ed1a7c5bb192c3f11a28f91c8d6c0a8bdc74ec18bcdd3e1022135a13",
+        "lib/rustlib/x86_64-unknown-uefi/lib/librustc_std_workspace_std-d10e6c1fba9396a2.rmeta": "4e79e8829289bb7d2a8972bda399f1dca2e64c5335d08082fb98f3dc12adef0e",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libstd-41d6ba7331cbf0e5.rlib": "fa3a63be4e429eaf17407375a2fc3c389f7cba6fbb040075d16c6b54a91e4a1c",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libstd-41d6ba7331cbf0e5.rmeta": "763b3d1d58b0c2cd6fbf35d2f0be6342b0f41a24b916eb3563228e7eb57988a5",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libstd_detect-2d5c919726cce862.rlib": "396e1d95fbae010808d8ff4cb60146519fb4afec5140121c7e96ef528b645c61",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libstd_detect-2d5c919726cce862.rmeta": "c7151e4319fc2dc93f1c8babc2ca955f0584bd1416b42b663240c04625de7720",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libsysroot-d6e741bd70d04396.rlib": "698173908e15f5d655bb95a671b4fb7b9a6376839e7e506822e7f29d5b7bbec9",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libsysroot-d6e741bd70d04396.rmeta": "b5a2917a475008101a17f9d00fe5c89e315f71fa9dfc5fa9f867bc5fdb895705",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libtest-a316c91e4fe7b8ab.rlib": "badf1a5713a363facaff5dd546f002ce2910c61c46b4cf8839b6eb5a7ec8f620",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libtest-a316c91e4fe7b8ab.rmeta": "1b42294ac3e9d75fd99f87c602215323922ce0e79c5601322e8af2306e858498",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libunwind-5ee88a60236f68e4.rlib": "afb84f5c9db806f923b9e04255a82c097b52286d5c13901fb9be7dc6c5371c43",
+        "lib/rustlib/x86_64-unknown-uefi/lib/libunwind-5ee88a60236f68e4.rmeta": "267cb78f835d5421e9e846b41d40cf1d127c85ec69f41c5c73ac50728e0a0a83"
+      }
+    },
+    "loader": {
+      "source_head": "b768707981a5f1ccb501dfea671e17aef1a8853f",
+      "packaged_efi": {
+        "path": "native-build/native-kernel-qualification/artifacts/aarch64/firmware/boot/efi/EFI/BOOT/brbootaa64.efi",
+        "sha256": "313cd2ab2eacdf7099f46281aa180bf2296c345361d870749326b40ea1d92efe",
+        "machine": "aarch64",
+        "subsystem": "EFI application"
+      },
+      "rpm_sha256": {
+        "bottlerocket-br-bootloader-0.1-1.1796790375.b7687079.br1.aarch64.rpm": "7893c6a89a74917ad10bbc4c71b90af6df08879d2e06850e7ddbf517128ef93c",
+        "bottlerocket-br-bootloader-sbom-0.1-1.1796790375.b7687079.br1.aarch64.rpm": "824bb318d78d9785c02ef9fc455509b275daa41906add84d0c2a7d6c3d258532"
+      },
+      "build_observer": {
+        "arch": "aarch64",
+        "started": "2026-12-09T09:18:57.982488+00:00",
+        "finished": "2026-12-09T09:19:31.055505+00:00",
+        "returncode": 0,
+        "observed_rustc_processes": 31,
+        "sdk_config_digest": "sha256:efcbf4117304e21b2c8f37ae557dc7ed2a814cb475f4d874bdbce2d0a53d38c9",
+        "twoliter_sha256": "714793b1d4996d1009d769aa6833521ee3be3ddcc2dcd9f187f6d2197a7e2f4c"
+      },
+      "full_kit_binding": {
+        "evidence_method": "reused_exact_artifact",
+        "compiler_commands_equal": false,
+        "observed_compiler_command_count": 61,
+        "final_compiler_command_count": 0,
+        "all_rpm_bytes_equal": true,
+        "all_efi_bytes_equal": true
+      },
+      "binding_record": {
+        "name": "native-build/native-kernel-qualification/kit-bootloader-aarch64/binding.json",
+        "sha256": "bb287a306e260c71bc88e4ef0e651ca509a3b219c026b61ba069a9a2d6c10d67"
+      },
+      "native_result_record": {
+        "name": "native-build/evidence/native-kernel-final-review-2/result.json",
+        "sha256": "e97c186821f0119c8218fc2ce7e751e6edf15b2bacc894da1c0681be9abd1f42"
+      },
+      "root_admission": {
+        "name": "native-kernel-final-review-2/root-admission.json",
+        "sha256": "618d800a1eda16aeb1ab427e09f8bd3da41128644a5c6fc7de1bf1bdd88946c1"
+      }
+    },
+    "full_kits": {
+      "kernel": {
+        "archive": "native-build/source/bottlerocket-kernel-kit-normal/build/kits/bottlerocket-kernel-kit/bottlerocket-kernel-kit-v9.8.0-b7687079-dirty-aarch64.tar",
+        "sha256": "4b2a9a165626f8ce425b384ae88b325eb6e05ab7c17a599dcf23eb8ce6541425",
+        "bytes": 3795097600,
+        "runtime_manifest_digest": "sha256:2793b68ac0ef3e046fe2765db590876561064f954a6d85344ee70b5dc714037b",
+        "config_digest": "sha256:42566b05a7eec72946592e5d5ce9e5cd3d57e68a68a93418d4a78a737105e24b",
+        "rpm_count": 138,
+        "index_digest": "sha256:4727547ac871b6bf5526a3ff21ce19e160cc9975b99aaa8ecf1378e2589b2db6",
+        "source_head": "b768707981a5f1ccb501dfea671e17aef1a8853f",
+        "root_admission": {
+          "name": "native-kernel-final-review-2/root-admission.json",
+          "sha256": "618d800a1eda16aeb1ab427e09f8bd3da41128644a5c6fc7de1bf1bdd88946c1"
+        }
+      },
+      "core": {
+        "archive": "native-build/native-core-qualification/artifacts/kits/aarch64/bottlerocket-core-kit-v18.1.0-45e8043b-dirty-aarch64.tar",
+        "archive_sha256": "e12850977228df58580032bf0ad8a09ce19189fd8feedbaec6fe90733758b126",
+        "rpm_count": 440,
+        "runtime_manifest_digest": "sha256:bfac7682500faad2dae43022b23b6e41fc824acd18d129a5f48603785d078182",
+        "config_digest": "sha256:40ebc9a4ef468d7514f5e5d169b19217343c9e9df0454a070ddaa8d9f531f36c",
+        "index_digest": "sha256:6e3bb0dc06df7eca9d18d0e5ce2ef6a3f0c988366291c554b073c5bb6e16a0f2",
+        "source_head": "45e8043bfa4bffaf252c724259e7c1fbf5bfa927",
+        "root_admission": {
+          "name": "native-core-final-review-2/root-admission.json",
+          "sha256": "25ff92230c43c7100aff325a4b5512dc65f8675dd597ce600d847256e2228cdd"
+        },
+        "native_result_record": {
+          "name": "native-build/evidence/native-core-final-review-2/result.json",
+          "sha256": "8ad4b73c5b88f3937f90a0358b3df11d37428fc01a80154ca1291a611306abdf"
+        }
+      }
+    },
+    "image_completion_record": {
+      "name": "native-image-start-admission-1/completion.json",
+      "sha256": "2838d57c76c266ce5f8a7b5e84fee1d052348301e2d483d07f8bf84371adbc1e"
+    },
+    "images": [
+      {
+        "id": "aarch64-grub-source",
+        "row": {
+          "arch": "aarch64",
+          "variant": "aws-k8s-1.37",
+          "version": "1.70.0",
+          "loader": "grub",
+          "kernel_series": "6.18",
+          "build_id": "normal20261209grubsource",
+          "root_filesystem": "erofs",
+          "data_filesystem": "xfs"
+        },
+        "host_arch": "aarch64",
+        "source_head": "87c3bbfc0fa7072bc03a4acc0e1d813b2570597d",
+        "source_record": {
+          "name": "native-build/native-images/evidence/aarch64-grub-source-source.json",
+          "sha256": "aa86b605e2df9a48727703a3047d79b8a3633a5409ad598712f5c780d4766af8"
+        },
+        "twoliter_sha256": "714793b1d4996d1009d769aa6833521ee3be3ddcc2dcd9f187f6d2197a7e2f4c",
+        "dependencies": {
+          "bottlerocket-sdk": {
+            "registry_manifest_digest": "sha256:7e601176740c2d56d029320179ca9c48c7d543084c9397d1b0fdf24c5f10adc9",
+            "runtime_manifest_digest": "sha256:0c7452a066df7da49925ceb4fcd201062d09ae69351889edf9f307a83fc9a857",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-kernel-kit": {
+            "registry_manifest_digest": "sha256:4727547ac871b6bf5526a3ff21ce19e160cc9975b99aaa8ecf1378e2589b2db6",
+            "runtime_manifest_digest": "sha256:2793b68ac0ef3e046fe2765db590876561064f954a6d85344ee70b5dc714037b",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-core-kit": {
+            "registry_manifest_digest": "sha256:6e3bb0dc06df7eca9d18d0e5ce2ef6a3f0c988366291c554b073c5bb6e16a0f2",
+            "runtime_manifest_digest": "sha256:bfac7682500faad2dae43022b23b6e41fc824acd18d129a5f48603785d078182",
+            "runtime_arch": "aarch64"
+          }
+        },
+        "archives": {
+          "os": {
+            "path": "native-build/native-images/checkouts/aarch64-grub-source/build/images/aarch64-aws-k8s-1.37/1.70.0-normal20261209grubsource/bottlerocket-aws-k8s-1.37-aarch64-1.70.0-normal20261209grubsource.img.lz4",
+            "sha256": "d09b9a8f509690cb6da22d6bcd4caa18a4fb1b63b12482ecf3f095aa90a9de95",
+            "bytes": 291242157
+          },
+          "data": {
+            "path": "native-build/native-images/checkouts/aarch64-grub-source/build/images/aarch64-aws-k8s-1.37/1.70.0-normal20261209grubsource/bottlerocket-aws-k8s-1.37-aarch64-1.70.0-normal20261209grubsource-data.img.lz4",
+            "sha256": "850bb18a31fa407f48a59b2e0689ce0d7032e0cbf72ecc04567bb36a0ca2aa08",
+            "bytes": 4214791
+          },
+          "boot": {
+            "path": "native-build/native-images/checkouts/aarch64-grub-source/build/images/aarch64-aws-k8s-1.37/1.70.0-normal20261209grubsource/bottlerocket-aws-k8s-1.37-aarch64-1.70.0-normal20261209grubsource-boot.ext4.lz4",
+            "sha256": "1000274e6996bde54e1dace27fc434ea73d2108352ce54f27ec3aad3b98b2622",
+            "bytes": 10236515
+          },
+          "root": {
+            "path": "native-build/native-images/checkouts/aarch64-grub-source/build/images/aarch64-aws-k8s-1.37/1.70.0-normal20261209grubsource/bottlerocket-aws-k8s-1.37-aarch64-1.70.0-normal20261209grubsource-root.ext4.lz4",
+            "sha256": "8526d02b8fb38ca3e7cc9d661088951ae499db6d65b858e2d0c8345f30a8d6cc",
+            "bytes": 270249993
+          },
+          "hash": {
+            "path": "native-build/native-images/checkouts/aarch64-grub-source/build/images/aarch64-aws-k8s-1.37/1.70.0-normal20261209grubsource/bottlerocket-aws-k8s-1.37-aarch64-1.70.0-normal20261209grubsource-root.verity.lz4",
+            "sha256": "b195ca7543bae33b1d0ab354b419a67a79c4325a16cd00a7b7b2cca65c566629",
+            "bytes": 2315712
+          }
+        },
+        "uncompressed_image_and_loader_hashes": {
+          "os.raw": "a95eb166798487861e985e0ed20f168c44bf1e259da99690fe935da87b8d4573",
+          "data.raw": "870203f3fc63c834b68bc63314110e3b8ba836fedfab7b5a8bbda766bc6ccb48",
+          "efi.fat": "25d3cf71417dfded1a987c8c089ce4be9ef05627643be27bc2a2262c68882b14",
+          "loader.efi": "3d9fa60d3a94cefeba65c486fad74cdc61ef1aec06e3547f58b41bbceb0f3812"
+        },
+        "kernel": {
+          "identity": [
+            "bottlerocket-kernel-6.18",
+            "6.18.62",
+            "aarch64"
+          ],
+          "rpm_sha256": "03362c30cae622582e64985757240482b3662bf8d168951e80c25798c9deeb62",
+          "sha256": "577ba5b692418919e47a25749de592776508f6a8fcd0bdaf0390e0cc1ed8b609"
+        },
+        "rpm_code_matches": true,
+        "wrapper_record": {
+          "name": "native-build/native-images/runs/aarch64-grub-source/attempt-1/receipt.json",
+          "sha256": "81515aae574dfd0f23e447bc08c4e0ad259648d2863bf2e991b170d5da7c7255"
+        },
+        "inspection_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-grub-source/inspection/image/inspection.json",
+          "sha256": "850eda8f16e2f458b7106321dd1703cfc971bdc1e7a90253e970ad413fd5df6f"
+        },
+        "handoff_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-grub-source/inspection/handoff.json",
+          "sha256": "844e90655eabddf65dde9afb43a81abcc706727ebf4344fc37961cc2bd8ac958"
+        },
+        "accepted_offline_review": {
+          "name": "normal-arm-image-inspection-1/root-review.json",
+          "sha256": "9cbc04a9cf04b0de61e5467fd3e968753392600894d5bec6effbb46cdf72d334"
+        },
+        "evidence_level": "metadata-bound; no payload read or rehash by this writer"
+      },
+      {
+        "id": "aarch64-rust-target",
+        "row": {
+          "arch": "aarch64",
+          "variant": "aws-k8s-1.37",
+          "version": "1.70.1",
+          "loader": "rust",
+          "kernel_series": "6.18",
+          "build_id": "normal20261209rusttarget",
+          "root_filesystem": "erofs",
+          "data_filesystem": "xfs"
+        },
+        "host_arch": "aarch64",
+        "source_head": "87c3bbfc0fa7072bc03a4acc0e1d813b2570597d",
+        "source_record": {
+          "name": "native-build/native-images/evidence/aarch64-rust-target-source.json",
+          "sha256": "15fb85ada23655f0f8c97194e429ff7572cea82c3b5c7f16ae30ecf55f5ddd4f"
+        },
+        "twoliter_sha256": "714793b1d4996d1009d769aa6833521ee3be3ddcc2dcd9f187f6d2197a7e2f4c",
+        "dependencies": {
+          "bottlerocket-sdk": {
+            "registry_manifest_digest": "sha256:7e601176740c2d56d029320179ca9c48c7d543084c9397d1b0fdf24c5f10adc9",
+            "runtime_manifest_digest": "sha256:0c7452a066df7da49925ceb4fcd201062d09ae69351889edf9f307a83fc9a857",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-kernel-kit": {
+            "registry_manifest_digest": "sha256:4727547ac871b6bf5526a3ff21ce19e160cc9975b99aaa8ecf1378e2589b2db6",
+            "runtime_manifest_digest": "sha256:2793b68ac0ef3e046fe2765db590876561064f954a6d85344ee70b5dc714037b",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-core-kit": {
+            "registry_manifest_digest": "sha256:6e3bb0dc06df7eca9d18d0e5ce2ef6a3f0c988366291c554b073c5bb6e16a0f2",
+            "runtime_manifest_digest": "sha256:bfac7682500faad2dae43022b23b6e41fc824acd18d129a5f48603785d078182",
+            "runtime_arch": "aarch64"
+          }
+        },
+        "archives": {
+          "os": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-target/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rusttarget/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rusttarget.img.lz4",
+            "sha256": "cc95aee70331dd19e4d97f9739406bc16332644751d0a3358abbba8ee0c1051c",
+            "bytes": 290454961
+          },
+          "data": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-target/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rusttarget/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rusttarget-data.img.lz4",
+            "sha256": "850bb18a31fa407f48a59b2e0689ce0d7032e0cbf72ecc04567bb36a0ca2aa08",
+            "bytes": 4214791
+          },
+          "boot": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-target/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rusttarget/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rusttarget-boot.ext4.lz4",
+            "sha256": "424d746f71558b13026acabedd3896f5bb5f4a8480bd83e0b6cc02cfda7be94e",
+            "bytes": 10236516
+          },
+          "root": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-target/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rusttarget/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rusttarget-root.ext4.lz4",
+            "sha256": "3e5194b598687d334ca5fa8a12e5ed879dc2e1697324f815a602700fdb039f3b",
+            "bytes": 270359100
+          },
+          "hash": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-target/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rusttarget/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rusttarget-root.verity.lz4",
+            "sha256": "10a5966a8ca01de098d71ec629210760eadc9ba48a63321dd002a7f6e88d6a5a",
+            "bytes": 2318085
+          }
+        },
+        "uncompressed_image_and_loader_hashes": {
+          "os.raw": "74b666187132833b6f60d0ac59cffca67c70411bc3b6961f153c3d103a291315",
+          "data.raw": "870203f3fc63c834b68bc63314110e3b8ba836fedfab7b5a8bbda766bc6ccb48",
+          "efi.fat": "4d7c78e616ca611c5d3726af9ba3344c0e6fd7e285a560f56c6448af68015c66",
+          "loader.efi": "20aa715182fdab2260bae7b99ef10897b05ff245391973dc69c675a15f53ad40",
+          "rpm-loader.efi": "313cd2ab2eacdf7099f46281aa180bf2296c345361d870749326b40ea1d92efe"
+        },
+        "kernel": {
+          "identity": [
+            "bottlerocket-kernel-6.18",
+            "6.18.62",
+            "aarch64"
+          ],
+          "rpm_sha256": "03362c30cae622582e64985757240482b3662bf8d168951e80c25798c9deeb62",
+          "sha256": "6c907e97aeea17cddfc15d808a9e766b2fcf41c5abc10895d9462a365648e627"
+        },
+        "rpm_code_matches": true,
+        "wrapper_record": {
+          "name": "native-build/native-images/runs/aarch64-rust-target/attempt-1/receipt.json",
+          "sha256": "3ce4afe9a62fd9658e91e012872496a442b0e58b7917e634350a680cdf2928a7"
+        },
+        "inspection_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-rust-target/inspection/image/inspection.json",
+          "sha256": "630b60d7000386626fb22345934e6370996f34fcd97a61d2811bca3cba487540"
+        },
+        "handoff_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-rust-target/inspection/handoff.json",
+          "sha256": "cea3117913224bb93c000e7580dffd391400cb1a11447d18af5d79b327427d4d"
+        },
+        "accepted_offline_review": {
+          "name": "normal-arm-image-inspection-1/root-review.json",
+          "sha256": "9cbc04a9cf04b0de61e5467fd3e968753392600894d5bec6effbb46cdf72d334"
+        },
+        "evidence_level": "metadata-bound; no payload read or rehash by this writer"
+      },
+      {
+        "id": "aarch64-rust-kernel-6.12",
+        "row": {
+          "arch": "aarch64",
+          "variant": "aws-k8s-1.37",
+          "version": "1.70.1",
+          "loader": "rust",
+          "kernel_series": "6.12",
+          "build_id": "normal20261209rustkernel612",
+          "root_filesystem": "erofs",
+          "data_filesystem": "xfs"
+        },
+        "host_arch": "aarch64",
+        "source_head": "87c3bbfc0fa7072bc03a4acc0e1d813b2570597d",
+        "source_record": {
+          "name": "native-build/native-images/evidence/aarch64-rust-kernel-6.12-source.json",
+          "sha256": "0959355b945a1e303ecf1a09dca0e67815c8bf2d797351773f649ffd14f6302a"
+        },
+        "twoliter_sha256": "714793b1d4996d1009d769aa6833521ee3be3ddcc2dcd9f187f6d2197a7e2f4c",
+        "dependencies": {
+          "bottlerocket-sdk": {
+            "registry_manifest_digest": "sha256:7e601176740c2d56d029320179ca9c48c7d543084c9397d1b0fdf24c5f10adc9",
+            "runtime_manifest_digest": "sha256:0c7452a066df7da49925ceb4fcd201062d09ae69351889edf9f307a83fc9a857",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-kernel-kit": {
+            "registry_manifest_digest": "sha256:4727547ac871b6bf5526a3ff21ce19e160cc9975b99aaa8ecf1378e2589b2db6",
+            "runtime_manifest_digest": "sha256:2793b68ac0ef3e046fe2765db590876561064f954a6d85344ee70b5dc714037b",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-core-kit": {
+            "registry_manifest_digest": "sha256:6e3bb0dc06df7eca9d18d0e5ce2ef6a3f0c988366291c554b073c5bb6e16a0f2",
+            "runtime_manifest_digest": "sha256:bfac7682500faad2dae43022b23b6e41fc824acd18d129a5f48603785d078182",
+            "runtime_arch": "aarch64"
+          }
+        },
+        "archives": {
+          "os": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.12/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel612/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel612.img.lz4",
+            "sha256": "0b3c53fc5ddc63697446cff3092de07bcd3837923b215b8a3dffe501d99c3206",
+            "bytes": 288897867
+          },
+          "data": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.12/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel612/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel612-data.img.lz4",
+            "sha256": "850bb18a31fa407f48a59b2e0689ce0d7032e0cbf72ecc04567bb36a0ca2aa08",
+            "bytes": 4214791
+          },
+          "boot": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.12/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel612/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel612-boot.ext4.lz4",
+            "sha256": "1e1c758c085e1c8b44103b5d2a04fd377ea672b37b4c518ab1c7dda55e5f085d",
+            "bytes": 9685394
+          },
+          "root": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.12/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel612/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel612-root.ext4.lz4",
+            "sha256": "03bc886550b06ef4c1d59d198ae19b5b6c3d8763da94c19ab24a8aa27a3f0a10",
+            "bytes": 269367041
+          },
+          "hash": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.12/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel612/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel612-root.verity.lz4",
+            "sha256": "f502d0bcbe728624edacab33f3ef403f28823306a7bf4c4a0cb6d7667c4134d3",
+            "bytes": 2315450
+          }
+        },
+        "uncompressed_image_and_loader_hashes": {
+          "os.raw": "4cf7e2ac99068f0a7bd500437bf8aa4e331f2d0235e69dc2f30e37b1b02b29b3",
+          "data.raw": "870203f3fc63c834b68bc63314110e3b8ba836fedfab7b5a8bbda766bc6ccb48",
+          "efi.fat": "edc7feaea0fcb542a1c3c4f0e2e3fad73f850d6d8f47426b8b7e1392af53da45",
+          "loader.efi": "98884b5f330fe552883ba9859efe7d50e7a6f1b5ef38ed5c9ca56ba5210e9527",
+          "rpm-loader.efi": "313cd2ab2eacdf7099f46281aa180bf2296c345361d870749326b40ea1d92efe"
+        },
+        "kernel": {
+          "identity": [
+            "bottlerocket-kernel-6.12",
+            "6.12.115",
+            "aarch64"
+          ],
+          "rpm_sha256": "0ff92c49895d93666590745e7203d9a14e0fa452842c42167fe7603c88181848",
+          "sha256": "80c7c7037903ad5e9b94c1b25bcdc49692da6f3066eaa17bd55ceb94cad49550"
+        },
+        "rpm_code_matches": true,
+        "wrapper_record": {
+          "name": "native-build/native-images/runs/aarch64-rust-kernel-6.12/attempt-1/receipt.json",
+          "sha256": "88cd7348a354ae4b6fb84c7fa7ed129bbfbf4a4ea17258dd3a6ce65ad4b1b5ae"
+        },
+        "inspection_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-rust-kernel-6.12/inspection/image/inspection.json",
+          "sha256": "53c98028814d5dd0e9fbd03649862d9c7efc2cd29a05ebb5bef13f27d3e57141"
+        },
+        "handoff_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-rust-kernel-6.12/inspection/handoff.json",
+          "sha256": "dad7bcbaa321cf2d95eeb3abf6a720d51413cf330506c3f447a56cb9bdafddc8"
+        },
+        "accepted_offline_review": {
+          "name": "normal-arm-image-inspection-1/root-review.json",
+          "sha256": "9cbc04a9cf04b0de61e5467fd3e968753392600894d5bec6effbb46cdf72d334"
+        },
+        "evidence_level": "metadata-bound; no payload read or rehash by this writer"
+      },
+      {
+        "id": "aarch64-rust-kernel-6.1",
+        "row": {
+          "arch": "aarch64",
+          "variant": "aws-k8s-1.37",
+          "version": "1.70.1",
+          "loader": "rust",
+          "kernel_series": "6.1",
+          "build_id": "normal20261209rustkernel61",
+          "root_filesystem": "erofs",
+          "data_filesystem": "xfs"
+        },
+        "host_arch": "aarch64",
+        "source_head": "87c3bbfc0fa7072bc03a4acc0e1d813b2570597d",
+        "source_record": {
+          "name": "native-build/native-images/evidence/aarch64-rust-kernel-6.1-source.json",
+          "sha256": "e7ad0b63fdc8109e17ff87e7e59df6aac50302bd13e854478ab96d8574517433"
+        },
+        "twoliter_sha256": "714793b1d4996d1009d769aa6833521ee3be3ddcc2dcd9f187f6d2197a7e2f4c",
+        "dependencies": {
+          "bottlerocket-sdk": {
+            "registry_manifest_digest": "sha256:7e601176740c2d56d029320179ca9c48c7d543084c9397d1b0fdf24c5f10adc9",
+            "runtime_manifest_digest": "sha256:0c7452a066df7da49925ceb4fcd201062d09ae69351889edf9f307a83fc9a857",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-kernel-kit": {
+            "registry_manifest_digest": "sha256:4727547ac871b6bf5526a3ff21ce19e160cc9975b99aaa8ecf1378e2589b2db6",
+            "runtime_manifest_digest": "sha256:2793b68ac0ef3e046fe2765db590876561064f954a6d85344ee70b5dc714037b",
+            "runtime_arch": "aarch64"
+          },
+          "bottlerocket-core-kit": {
+            "registry_manifest_digest": "sha256:6e3bb0dc06df7eca9d18d0e5ce2ef6a3f0c988366291c554b073c5bb6e16a0f2",
+            "runtime_manifest_digest": "sha256:bfac7682500faad2dae43022b23b6e41fc824acd18d129a5f48603785d078182",
+            "runtime_arch": "aarch64"
+          }
+        },
+        "archives": {
+          "os": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.1/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel61/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel61.img.lz4",
+            "sha256": "2c3f63cdea06c06280f1e357c5821de485cd0d5fc3f82cb165d20586778d9cf6",
+            "bytes": 304823978
+          },
+          "data": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.1/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel61/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel61-data.img.lz4",
+            "sha256": "850bb18a31fa407f48a59b2e0689ce0d7032e0cbf72ecc04567bb36a0ca2aa08",
+            "bytes": 4214791
+          },
+          "boot": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.1/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel61/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel61-boot.ext4.lz4",
+            "sha256": "d55cd94ac219870e011c5118af1dd40a78dad632f98adaa7651caf2c03894517",
+            "bytes": 13588736
+          },
+          "root": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.1/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel61/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel61-root.ext4.lz4",
+            "sha256": "cb309e5d13c0ea072820debdd47a3facf5e319f7aa76494dfc66e1e8dd6345c2",
+            "bytes": 281358138
+          },
+          "hash": {
+            "path": "native-build/native-images/checkouts/aarch64-rust-kernel-6.1/build/images/aarch64-aws-k8s-1.37/1.70.1-normal20261209rustkernel61/bottlerocket-aws-k8s-1.37-aarch64-1.70.1-normal20261209rustkernel61-root.verity.lz4",
+            "sha256": "7718d68f2aeb8ed43067635b13c0e10cb0ab850bfd5e7bd67c52acbc89014781",
+            "bytes": 2525845
+          }
+        },
+        "uncompressed_image_and_loader_hashes": {
+          "os.raw": "8ac7587ddda99cca0d9e5e2b04bf48f8fd29c0d49b0d3f21baf0b14e6617ea63",
+          "data.raw": "870203f3fc63c834b68bc63314110e3b8ba836fedfab7b5a8bbda766bc6ccb48",
+          "efi.fat": "5ab926b704a79fd7aca1685cf24044c74ff811b90e97896fc7d2a6974d1db8ef",
+          "loader.efi": "7be44291f990ae0c9b75a099db6e728b5a83f2e0d4aef85dd5b9dc750077a489",
+          "rpm-loader.efi": "313cd2ab2eacdf7099f46281aa180bf2296c345361d870749326b40ea1d92efe"
+        },
+        "kernel": {
+          "identity": [
+            "bottlerocket-kernel-6.1",
+            "6.1.190",
+            "aarch64"
+          ],
+          "rpm_sha256": "8205e51e930943d1bf42e60e643bdc65b14237d809d6fdfe6f88c1dd9504ce99",
+          "sha256": "8cadc72e92973a521ba6d434c1a9971f1bf5deff44e18298b9fad810b5653ca1"
+        },
+        "rpm_code_matches": true,
+        "wrapper_record": {
+          "name": "native-build/native-images/runs/aarch64-rust-kernel-6.1/attempt-1/receipt.json",
+          "sha256": "2d6eda869ea4b8ed09ac9c1f644e43ec74a6df43d2a5030aca12e9b9a356b257"
+        },
+        "inspection_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-rust-kernel-6.1/inspection/image/inspection.json",
+          "sha256": "4c31a7fb7751ae4a15d173e90b894dd657734866c9ad760a988724623a0f31f0"
+        },
+        "handoff_record": {
+          "name": "normal-arm-image-inspection-1/aarch64-rust-kernel-6.1/inspection/handoff.json",
+          "sha256": "b09a60db5dcb0ddb58a2e00af86445affae3b41ca9a17239a7745a7579f1b64f"
+        },
+        "accepted_offline_review": {
+          "name": "normal-arm-image-inspection-1/root-review.json",
+          "sha256": "9cbc04a9cf04b0de61e5467fd3e968753392600894d5bec6effbb46cdf72d334"
+        },
+        "evidence_level": "metadata-bound; no payload read or rehash by this writer"
+      }
+    ]
+  },
+  "remaining_limits": [
+    "The additional native firmware matrix has 40 accepted, 4 completed UNKNOWN, and 0 pending cases at this cutoff. UNKNOWN cases are not qualified by paired inference or later observer transport results.",
+    "Original failed and UNKNOWN attempts remain unchanged. Selected successful retries do not replace their historical verdicts.",
+    "The compiler-sensitive A01 boot behavior improved after the certificate ownership change. Its exact historical fault instruction and mechanism remain unproved; no stack-overflow or compiler-defect claim follows.",
+    "Retry-fallback proves persisted A retry exhaustion and an explicit same-instance restart into B. The observations do not exclude an intervening automatic B boot. The exact PRIVATE flag writer and timing remain unobserved.",
+    "Temporary retry snapshot cleanup is recorded separately from the frozen case states. Private baseline and publication AMIs and snapshots remain intentionally retained. This index does not claim all cloud resources were removed.",
+    "Initial filesystem, runtime, and PCR proofs cover one captured initial boot per family. They do not establish PCR prediction parity on every reboot.",
+    "Ordinary in-place A/B updates preserve the installed ESP. An existing GRUB installation keeps GRUB and does not migrate to Rust.",
+    "All signing uses private test keys. This index makes no production-signing, KMS, ACM PCA, GPU workload, EKS node-join, conformance, remote CI, or merge-readiness claim.",
+    "The separate observer diagnostic retains its semantic UNKNOWN outcome. Transport success is not a wrong-db refusal proof.",
+    "This documentation pass rechecked metadata hashes and cross-record identities only. It ran no qualification tests, cloud operations, or payload replays."
+  ],
+  "metadata_identity_checks": [
+    "Compiler and SDK identity record hashes match the root-admitted native kernel result.",
+    "The full-kit loader binding hash matches the root-admitted native kernel result.",
+    "Each image wrapper hash matches its offline handoff.",
+    "Each image inspection and source-record hash matches its handoff and wrapper.",
+    "All four image wrappers resolve the same recorded native SDK, kernel-kit, and core-kit registry identities.",
+    "The 20 accepted and 2 UNKNOWN root reviews reconstruct exactly 44 terminal case/family pairs.",
+    "Each terminal pair matches the SHA256 of its original case state."
+  ],
+  "cleanup": {
+    "temporary_retry_snapshots": [
+      {
+        "lane": "east",
+        "family": "g5g",
+        "snapshot": "snap-0de3198dea2b049fa",
+        "status": "DELETED_ABSENCE_VERIFIED",
+        "original_case_state": {
+          "name": "normal-firmware-executor-preparation-v7/runs/native-arm-normal-1/east/executor/cases/retry-fallback/g5g/state.json",
+          "sha256": "0a3b294042245b915282d802454827b8f1de7939e551851531338e16da5f902f"
+        },
+        "cleanup_root_review": {
+          "name": "native-arm-east-retry-snapshot-cleanup-root-1/review.json",
+          "sha256": "a925da05735d771d44f386470d62b3c469bb24825c8c9db9152dfe651eac6715"
+        },
+        "original_state_snapshot_cleanup": "RETAIN_FOR_REVIEW"
+      },
+      {
+        "lane": "west",
+        "family": "m6g",
+        "snapshot": "snap-0978a358846d2c47f",
+        "status": "DELETED_ABSENCE_VERIFIED",
+        "original_case_state": {
+          "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/retry-fallback/m6g/state.json",
+          "sha256": "a25c0528b632e72c68c08a01f0060d3cc092fd22d7a88cf32aaca6eaa46b3e8b"
+        },
+        "cleanup_root_review": {
+          "name": "native-arm-west-retry-snapshot-cleanup-root-1/review.json",
+          "sha256": "6e05129e390736bb7cd947f2542bba4cd62d6e0ddf0a20e0e54a07563baf1b25"
+        },
+        "original_state_snapshot_cleanup": "RETAIN_FOR_REVIEW"
+      },
+      {
+        "lane": "west",
+        "family": "m7g",
+        "snapshot": "snap-08e80656ff042c9f6",
+        "status": "DELETED_ABSENCE_VERIFIED",
+        "original_case_state": {
+          "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/retry-fallback/m7g/state.json",
+          "sha256": "ad75e048f953a557f9f9d8c9dfcf05170a97dd46e48936c4558ce6aeb0de3b6b"
+        },
+        "cleanup_root_review": {
+          "name": "native-arm-west-retry-snapshot-cleanup-root-1/review.json",
+          "sha256": "6e05129e390736bb7cd947f2542bba4cd62d6e0ddf0a20e0e54a07563baf1b25"
+        },
+        "original_state_snapshot_cleanup": "RETAIN_FOR_REVIEW"
+      },
+      {
+        "lane": "west",
+        "family": "m8g",
+        "snapshot": "snap-05066bb92205587ba",
+        "status": "DELETED_ABSENCE_VERIFIED",
+        "original_case_state": {
+          "name": "normal-firmware-executor-preparation-v8/runs/native-arm-normal-1/west/executor/cases/retry-fallback/m8g/state.json",
+          "sha256": "c8f3faecdc134bf2511031de5adc411af31507718d759530f31539e9a3f16994"
+        },
+        "cleanup_root_review": {
+          "name": "native-arm-west-retry-snapshot-cleanup-root-1/review.json",
+          "sha256": "6e05129e390736bb7cd947f2542bba4cd62d6e0ddf0a20e0e54a07563baf1b25"
+        },
+        "original_state_snapshot_cleanup": "RETAIN_FOR_REVIEW"
+      }
+    ],
+    "retained_resources": "Private baseline and publication AMIs and snapshots are intentionally retained.",
+    "frozen_state_semantics": "RETAIN_FOR_REVIEW records the state at case completion. Separate exact cleanup reviews record later absence without altering that state."
+  },
+  "limit_reviews": {
+    "compiler_causality": {
+      "name": "native-arm-compiler-causal-inventory-root-review-1/review.json",
+      "sha256": "ecb470a5fadfa0eb99c390fe0d1130610f643dbdeb12371c42249c5a909d576e"
+    },
+    "retry_observation": {
+      "name": "native-arm-retry-private-root-review-1/review.json",
+      "sha256": "0022bd897c0df6b0ee2fa88008875244d09ae73a3729bf33d534a837aac53f38"
+    },
+    "retry_source": {
+      "name": "native-arm-retry-private-source-review-1/result.json",
+      "sha256": "252b9907481fe193c087fbb6768c5f5054a86aa10a1fa7dd82fcdace2dfb36c4"
+    },
+    "observer": {
+      "name": "native-arm-observer-native-attempt-3/root-review.json",
+      "sha256": "a9543de9e592e3db51592101fb94e3ccfd61906a9e7f38b03b2b9ef3f8e6c250"
+    },
+    "original_g5g_construct": {
+      "name": "native-arm-g5g-retry-admission-1/original-complete.json",
+      "sha256": "8fd272bdf68ae5a82d3d222a9fa7fd532a3818ae63bd9d32596dbe91b55bdc1b"
+    }
+  },
+  "historical_audit": {
+    "root_review": {
+      "name": "native-arm-failure-reconciliation-root-review-9/review.json",
+      "sha256": "21ea20b6341f014ed51e1b308ab76c4e1a6faa386ee8c64bdb6a09c74fbd678b"
+    },
+    "result": {
+      "name": "native-arm-failure-reconciliation-9/result.json",
+      "sha256": "8bac5008177e99213c0db9166797e5b5bd78aaef99f4ea70d51adcbfd828b474"
+    },
+    "at": "2026-12-10T00:14:51.929063+00:00",
+    "status": "PASS_FINAL_AUDIT_REPLAY_QUALIFICATION_INCOMPLETE",
+    "counts": {
+      "changed_dispositions": [],
+      "entire_records_compared": 128,
+      "entire_records_unchanged": 128,
+      "historical_classification_changes": 0,
+      "historical_limits_preserved_exactly": 16,
+      "id_ranges": [
+        "F01-F27",
+        "A01-A02",
+        "N01-N99"
+      ],
+      "ids": 128,
+      "new_ids": [],
+      "raw_ledger_changed_rows": 0,
+      "removed_ids": [],
+      "states": {
+        "behavior_verified_historical_mechanism_unknown_qualification_open": 1,
+        "closed_observability_historical_denial_unknown": 1,
+        "closed_with_fresh_native_readiness_proof": 1,
+        "closed_with_retained_causal_limit": 10,
+        "closed_within_retained_evidence_scope": 102,
+        "current_qualification_open": 1,
+        "historical_and_current_negative_inconclusive": 1,
+        "historical_inconclusive": 2,
+        "no_product_repair_required": 7,
+        "nonfatal_service_rejection_historical_predicate_unknown": 1,
+        "stopped_no_retry": 1
+      },
+      "unchanged_dispositions": 128
+    },
+    "cutoff": {
+      "started_at_utc": "2026-12-10T00:13:57.970970+00:00",
+      "completed_at_utc": "2026-12-10T00:13:57.974786+00:00",
+      "atomic_snapshot": false,
+      "note": "Sequential byte-stable reads under root's canonical-write freeze. All four authorization-bound canonical hashes remained unchanged through capture."
+    },
+    "scope": "Preserves the dated historical failure dispositions and causal limits. Its coverage cutoff is separate from this appendix; it does not silently become a final matrix audit."
+  },
+  "review_independence": {
+    "writer": "fresh native Astra/high context",
+    "cross_model_diversity": false
+  }
+}

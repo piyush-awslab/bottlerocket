@@ -11,6 +11,9 @@ This snapshot covers evidence available on December 9, 2026 at 09:15 UTC.
 The five pull requests remain drafts, with no claim of passing remote CI
 or merge readiness.
 
+See the [native ARM qualification appendix](rust-bootloader-native-arm-qualification.md)
+for results recorded after this snapshot.
+
 ## Component ownership
 
 The change spans five repositories.
