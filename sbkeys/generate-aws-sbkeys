@@ -11,13 +11,14 @@ usage() {
    cat >&2 <<EOF
 usage: ${0##*/} [--sdk-image SDK_IMAGE]
                 [--aws-region AWS_REGION]
-                [--mode 'standard' | 'uki']
+                [--mode 'standard' | 'rust' | 'uki']
                 [--ca-signing-algorithm CA_SIGNING_ALGORITHM]
                 [--pk-ca PK_CA]
                 [--kek-ca KEK_CA]
                 [--db-ca DB_CA]
                 [--vendor-ca VENDOR_CA]
                 [--shim-sign-key SHIM_SIGN_KEY]
+                [--bootloader-sign-key BOOTLOADER_SIGN_KEY]
                 [--code-sign-key CODE_SIGN_KEY]
                 [--config-sign-key CONFIG_SIGN_KEY]
                 [--uki-sign-key UKI_SIGN_KEY]
@@ -30,7 +31,7 @@ Options:
     --sdk-image              Name of the (optional) SDK image to use.
     --aws-region             AWS region where the resources live.
     --mode                   Mode to use while generating keys. Allowed values:
-                               'standard' or 'uki'. Default: '${DEFAULT_MODE}'
+                               'standard', 'rust', or 'uki'. Default: '${DEFAULT_MODE}'
     --ca-signing-algorithm   PCA signing algorithm (Optional, default: ${DEFAULT_CA_SIGNING_ALGORITHM})
                              Valid values: https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html#supported-algorithms
     --pk-ca                  PCA ARN for the Secure Boot Platform CA (PK).
@@ -38,6 +39,7 @@ Options:
     --db-ca                  PCA ARN for the Secure Boot Database CA (db).
     --vendor-ca              PCA ARN for the Secure Boot Vendor CA.
     --shim-sign-key          KMS key ID or ARN for the shim signing key.
+    --bootloader-sign-key    KMS key ID or ARN for the Rust bootloader signing key.
     --code-sign-key          KMS key ID or ARN for the code signing key (grub, vmlinuz).
     --config-sign-key        KMS key ID or ARN for the config signing key (grub.cfg).
     --uki-sign-key           KMS key ID or ARN for the UKI signing key.
@@ -86,6 +88,7 @@ parse_args() {
         --vendor-ca ) shift; VENDOR_CA="${1}" ;;
         --ca-signing-algorithm ) shift; CA_SIGNING_ALGORITHM="${1}" ;;
         --shim-sign-key ) shift; SHIM_SIGN_KEY="${1}" ;;
+        --bootloader-sign-key ) shift; BOOTLOADER_SIGN_KEY="${1}" ;;
         --code-sign-key ) shift; CODE_SIGN_KEY="${1}" ;;
         --config-sign-key ) shift; CONFIG_SIGN_KEY="${1}" ;;
         --uki-sign-key ) shift; UKI_SIGN_KEY="${1}" ;;
@@ -97,10 +100,10 @@ parse_args() {
   done
 
   case "${MODE}" in
-      standard | uki ) ;;
+      standard | rust | uki ) ;;
       * )
         echo "ERROR: invalid mode '${MODE}' provided." >&2
-        echo "Must be either 'standard' or 'uki'." >&2
+        echo "Must be 'standard', 'rust', or 'uki'." >&2
         echo >&2
         usage
         exit 1
@@ -113,9 +116,13 @@ parse_args() {
   required_arg "--kek-ca" "${KEK_CA:-}"
   required_arg "--db-ca" "${DB_CA:-}"
 
-  if [[ "${MODE}" == "standard" ]]; then
+  if [[ "${MODE}" != "uki" ]]; then
     required_arg "--vendor-ca" "${VENDOR_CA:-}"
-    required_arg "--shim-sign-key" "${SHIM_SIGN_KEY:-}"
+    if [[ "${MODE}" == "rust" ]]; then
+      required_arg "--bootloader-sign-key" "${BOOTLOADER_SIGN_KEY:-}"
+    else
+      required_arg "--shim-sign-key" "${SHIM_SIGN_KEY:-}"
+    fi
     required_arg "--code-sign-key" "${CODE_SIGN_KEY:-}"
     required_arg "--config-sign-key" "${CONFIG_SIGN_KEY:-}"
   elif [[ "${MODE}" == "uki" ]]; then
@@ -126,6 +133,10 @@ parse_args() {
 
   # Validate CA signing algorithm
   validate_ca_signing_algorithm "${CA_SIGNING_ALGORITHM}"
+  if [[ "${MODE}" == "rust" && "${CA_SIGNING_ALGORITHM}" == *WITHECDSA ]]; then
+    echo "ERROR: rust mode requires an RSA CA signing algorithm." >&2
+    exit 1
+  fi
 }
 
 # Set default variables
@@ -133,6 +144,16 @@ CA_SIGNING_ALGORITHM="${DEFAULT_CA_SIGNING_ALGORITHM}"
 MODE="${DEFAULT_MODE}"
 
 parse_args "${@}"
+
+if [[ "${MODE}" == "rust" ]]; then
+  FIRMWARE_SIGN_NAME="bootloader-sign"
+  FIRMWARE_SIGN_KEY="${BOOTLOADER_SIGN_KEY}"
+  FIRMWARE_SIGN_CN="Bottlerocket Rust Bootloader Signing Key"
+else
+  FIRMWARE_SIGN_NAME="shim-sign"
+  FIRMWARE_SIGN_KEY="${SHIM_SIGN_KEY:-}"
+  FIRMWARE_SIGN_CN="Bottlerocket Shim Signing Key"
+fi
 
 AWS_CLI_ARGS=()
 if [ -n "${CA_BUNDLE:-}" ] ; then
@@ -168,13 +189,13 @@ trap 'cleanup' EXIT
 tail -n +"${PRELUDE_END}" "${0}" >"${SBKEYS_SCRIPT}"
 chmod +x "${SBKEYS_SCRIPT}"
 
-if [[ "${MODE}" == "standard" ]]; then
+if [[ "${MODE}" != "uki" ]]; then
   cat <<EOF > "${AWS_KMS_PKCS11_CONF}"
 {
   "slots": [
     {
-      "label": "shim-sign-key",
-      "kms_key_id": "${SHIM_SIGN_KEY}",
+      "label": "${FIRMWARE_SIGN_NAME}-key",
+      "kms_key_id": "${FIRMWARE_SIGN_KEY}",
       "aws_region": "${AWS_REGION}"
     },
     {
@@ -229,7 +250,9 @@ if [ -n "${SDK_IMAGE:-}" ] ; then
     -e KEK_CA="${KEK_CA}" \
     -e DB_CA="${DB_CA}" \
     -e VENDOR_CA="${VENDOR_CA:-}" \
-    -e SHIM_SIGN_KEY="${SHIM_SIGN_KEY:-}" \
+    -e FIRMWARE_SIGN_NAME="${FIRMWARE_SIGN_NAME}" \
+    -e FIRMWARE_SIGN_KEY="${FIRMWARE_SIGN_KEY}" \
+    -e FIRMWARE_SIGN_CN="${FIRMWARE_SIGN_CN}" \
     -e CODE_SIGN_KEY="${CODE_SIGN_KEY:-}" \
     -e CONFIG_SIGN_KEY="${CONFIG_SIGN_KEY:-}" \
     -e UKI_SIGN_KEY="${UKI_SIGN_KEY:-}" \
@@ -240,7 +263,8 @@ if [ -n "${SDK_IMAGE:-}" ] ; then
     "${SDK_IMAGE}" bash "${SBKEYS_SCRIPT}"
 else
   export PK_CA KEK_CA DB_CA VENDOR_CA
-  export CODE_SIGN_KEY CONFIG_SIGN_KEY SHIM_SIGN_KEY UKI_SIGN_KEY
+  export CODE_SIGN_KEY CONFIG_SIGN_KEY UKI_SIGN_KEY
+  export FIRMWARE_SIGN_NAME FIRMWARE_SIGN_KEY FIRMWARE_SIGN_CN
   export AWS_REGION AWS_KMS_PKCS11_CONF OUTPUT_DIR
   export AWS_PARTITION CA_SIGNING_ALGORITHM MODE
   export AWS_CLI
@@ -281,7 +305,7 @@ getcacert "${PK_CA}" "PK"
 getcacert "${KEK_CA}" "KEK"
 getcacert "${DB_CA}" "db"
 
-if [[ "${MODE}" == "standard" ]]; then
+if [[ "${MODE}" != "uki" ]]; then
   getcacert "${VENDOR_CA}" "vendor"
 fi
 
@@ -337,14 +361,13 @@ gencert() {
        > "${key}.crt"
 }
 
-if [[ "${MODE}" == "standard" ]]; then
-  # Sign shim, GRUB, kernel, and GRUB config signing keys.
-  gencert shim-sign "shim-sign-key" "Bottlerocket Shim Signing Key" "${DB_CA}" "${AWS_PARTITION}" "${CA_SIGNING_ALGORITHM}"
+if [[ "${MODE}" != "uki" ]]; then
+  gencert "${FIRMWARE_SIGN_NAME}" "${FIRMWARE_SIGN_NAME}-key" "${FIRMWARE_SIGN_CN}" "${DB_CA}" "${AWS_PARTITION}" "${CA_SIGNING_ALGORITHM}"
   gencert code-sign "code-sign-key" "Bottlerocket Code Signing Key" "${VENDOR_CA}" "${AWS_PARTITION}" "${CA_SIGNING_ALGORITHM}"
   gencert config-sign "config-sign-key" "Bottlerocket Config Signing Key" "${VENDOR_CA}" "${AWS_PARTITION}" "${CA_SIGNING_ALGORITHM}"
 
   # Encode the certs for the PKCS11 helper.
-  SHIM_SIGN_CERT="$(openssl x509 -in shim-sign.crt -outform der | openssl base64 -A)"
+  FIRMWARE_SIGN_CERT="$(openssl x509 -in "${FIRMWARE_SIGN_NAME}.crt" -outform der | openssl base64 -A)"
   CODE_SIGN_CERT="$(openssl x509 -in code-sign.crt -outform der | openssl base64 -A)"
   CONFIG_SIGN_CERT="$(openssl x509 -in config-sign.crt -outform der | openssl base64 -A)"
 
@@ -410,10 +433,10 @@ EOF
 {
   "slots": [
     {
-      "label": "shim-sign-key",
-      "kms_key_id": "${SHIM_SIGN_KEY}",
+      "label": "${FIRMWARE_SIGN_NAME}-key",
+      "kms_key_id": "${FIRMWARE_SIGN_KEY}",
       "aws_region": "${AWS_REGION}",
-      "certificate": "${SHIM_SIGN_CERT}"
+      "certificate": "${FIRMWARE_SIGN_CERT}"
     },
     {
       "label": "code-sign-key",
@@ -473,7 +496,7 @@ cp -t "${OUTPUT_DIR}" \
   kms-sign.json \
   efi-vars.{aws,json}
 
-if [[ "${MODE}" == "standard" ]]; then
+if [[ "${MODE}" != "uki" ]]; then
   cp -t "${OUTPUT_DIR}" \
     vendor.crt \
     config-sign.key
